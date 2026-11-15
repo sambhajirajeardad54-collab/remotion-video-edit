@@ -85,8 +85,8 @@ export const CircularFaceCamera: React.FC<{
   const size = (rSwoosh + 14) * 2;
   const c = size / 2;
 
-  const spin = (frame * 0.3) % 360; // slow, ~40 s per turn
-  const counter = -(frame * 0.2) % 360;
+  const spin = (frame * 0.6) % 360; // one turn per 20 s
+  const counter = -(frame * 0.4) % 360; // opposite direction, 30 s per turn
   const pulse = 0.5 + 0.5 * Math.sin(frame / 18);
   const swoosh = interpolate(frame - enterDelay, [10, 38], [0, 1], {
     extrapolateLeft: "clamp",
@@ -150,6 +150,16 @@ export const CircularFaceCamera: React.FC<{
             strokeLinecap="round"
             opacity={0.9}
           />
+          {/* Three yellow beads ride the orbit so its counter-rotation shows. */}
+          {[0, 120, 240].map((deg) => (
+            <circle
+              key={deg}
+              cx={c + rOrbit * Math.cos((deg * Math.PI) / 180)}
+              cy={c + rOrbit * Math.sin((deg * Math.PI) / 180)}
+              r={5}
+              fill={YELLOW}
+            />
+          ))}
         </g>
         <path
           d={arc(rSwoosh, -15, 105)}
@@ -181,7 +191,17 @@ export const CircularFaceCamera: React.FC<{
         <g transform={`rotate(${spin} ${c} ${c})`}>
           {Array.from({ length: dots }, (_, i) => {
             const a = (i / dots) * Math.PI * 2;
-            return <circle key={i} cx={c + rRing * Math.cos(a)} cy={c + rRing * Math.sin(a)} r={3.6} fill="#ffffff" />;
+            // Every 14th dot is yellow: four markers make the rotation visible
+            // while all dots keep the same size and spacing.
+            return (
+              <circle
+                key={i}
+                cx={c + rRing * Math.cos(a)}
+                cy={c + rRing * Math.sin(a)}
+                r={3.6}
+                fill={i % 14 === 0 ? YELLOW : "#ffffff"}
+              />
+            );
           })}
         </g>
       </svg>
