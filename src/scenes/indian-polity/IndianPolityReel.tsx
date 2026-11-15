@@ -35,7 +35,7 @@ import {
 // SAM XPLAINS · Indian Polity (M. Laxmikanth) — 1080×1920, 30 fps, 55.5 s.
 // Sam's original voice plays as ONE continuous track (no cuts, no speed
 // change); every scene boundary sits on a phrase of the narration.
-export const POLITY_DURATION = 1665;
+export const POLITY_DURATION = 1647; // 54.9 s
 const RAW = rawVideoPath("2026-11-15_indian-polity-laxmikanth.mp4");
 const VOICE = "audio/indian-polity/voice.mp3";
 const MUSIC = "audio/music/background-music.mp3";
@@ -59,15 +59,13 @@ const SCENES: [number, number, React.FC, string][] = [
 ];
 const OUTRO_FROM = 1584;
 
-// Face cam: larger while Sam introduces the book and at the call to action,
-// smaller while the big graphics explain.
-const FACE_KEYS = [
-  { frame: 0, diameter: 360 },
-  { frame: 70, diameter: 360 },
-  { frame: 92, diameter: 270 },
-  { frame: 1310, diameter: 270 },
-  { frame: 1332, diameter: 330 },
-];
+// Dotted face cam: 360 px video circle (≈424 px with border and teal ring,
+// ≈490 px with orbit and swoosh), bottom-right with safe margins, below the
+// caption strip. The recording ends in a CapCut card at 52.85 s, so the face
+// holds its last real frame from there on.
+const FACE = { diameter: 360, centerX: 1080 - 40 - 245, centerY: 1500 };
+const CAPTION_Y = 1190;
+const FACE_FREEZE = 1584;
 
 // Negative flash on the two big contrasts (800 → 14, and the PDF reveal).
 const FLASHES = [216, 993];
@@ -93,8 +91,8 @@ export const IndianPolityReel: React.FC = () => {
           <NegativeFlash />
         </Sequence>
       ))}
-      <MarathiCaptions captions={POLITY_CAPTIONS} centerY={1235} />
-      <Sequence name="Face cam" durationInFrames={OUTRO_FROM + 6}>
+      <MarathiCaptions captions={POLITY_CAPTIONS} centerY={CAPTION_Y} />
+      <Sequence name="Face cam (dotted)">
         <CircularFaceCamera
           src={RAW}
           sourceWidth={480}
@@ -102,11 +100,12 @@ export const IndianPolityReel: React.FC = () => {
           faceX={0.5}
           faceY={0.375}
           headHeight={0.33}
-          centerX={1080 - 70 - 180}
-          centerY={1920 - 290 - 180 + 40}
-          sizeKeys={FACE_KEYS}
+          centerX={FACE.centerX}
+          centerY={FACE.centerY}
+          diameter={FACE.diameter}
           headFill={0.62}
           enterDelay={2}
+          freezeFrom={FACE_FREEZE}
         />
       </Sequence>
       <PolityAudio />
