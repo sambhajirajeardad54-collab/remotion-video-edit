@@ -39,6 +39,10 @@ import {
 } from "./scenes/mpsc-history/MpscHistoryVideo";
 import { MpscHistoryThumbnail } from "./scenes/mpsc-history/MpscHistoryThumbnail";
 import {
+  IndianPolityReel,
+  POLITY_DURATION,
+} from "./scenes/indian-polity/IndianPolityReel";
+import {
   DOC_DURATION,
   DOC_HEIGHT,
   DOC_WIDTH,
@@ -173,6 +177,18 @@ export const RemotionRoot: React.FC = () => {
           fps={VIDEO_FPS}
           width={DOC_WIDTH}
           height={DOC_HEIGHT}
+        />
+      </Folder>
+
+      {/* Sam Xplains · Indian Polity (M. Laxmikanth) Reel, paper-desk style. */}
+      <Folder name="Indian-Polity">
+        <Composition
+          id="IndianPolityReel"
+          component={IndianPolityReel}
+          durationInFrames={POLITY_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
         />
       </Folder>
 
