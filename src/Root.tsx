@@ -38,6 +38,13 @@ import {
   mpscHistorySchema,
 } from "./scenes/mpsc-history/MpscHistoryVideo";
 import { MpscHistoryThumbnail } from "./scenes/mpsc-history/MpscHistoryThumbnail";
+import {
+  DOC_DURATION,
+  DOC_HEIGHT,
+  DOC_WIDTH,
+  MpscDocumentaryVideo,
+  mpscDocumentarySchema,
+} from "./scenes/mpsc-documentary/MpscDocumentaryVideo";
 
 // Before the video plays or renders, check which audio files exist in
 // public/audio/. Missing files are skipped, so the video never breaks.
@@ -147,6 +154,25 @@ export const RemotionRoot: React.FC = () => {
           fps={VIDEO_FPS}
           width={VIDEO_WIDTH}
           height={VIDEO_HEIGHT}
+        />
+        {/* 16:9 documentary edit (preview; placeholders for history visuals). */}
+        <Composition
+          id="MpscHistoryDocumentary"
+          component={MpscDocumentaryVideo}
+          schema={mpscDocumentarySchema}
+          defaultProps={{ cutoutFound: false }}
+          calculateMetadata={async ({ props }) => ({
+            props: {
+              ...props,
+              cutoutFound: await fileExists(
+                "videos/mpsc-history/presenter-cutout.webm",
+              ),
+            },
+          })}
+          durationInFrames={DOC_DURATION}
+          fps={VIDEO_FPS}
+          width={DOC_WIDTH}
+          height={DOC_HEIGHT}
         />
       </Folder>
 
