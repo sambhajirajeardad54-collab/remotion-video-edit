@@ -1,0 +1,49 @@
+{
+  "_note": "Historical images approved by Sam on 2026-11-15. All from Wikimedia Commons, verified public domain. The project files are re-compressed copies; original_sha256 is the file as downloaded from upload.wikimedia.org.",
+  "images": [
+    {
+      "file": "jagannath-shankarshet-1863-iln.jpg",
+      "subject": "जगन्नाथ शंकरशेट (Jagannath Shankarshet)",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Jagannath_Sunkersett.jpg",
+      "original_size": "1274x1536",
+      "original_sha256": "b5fe7ab8465797972779952608fc4a71be546d7a99ffdef50dfccbc08b9ab8ec",
+      "creator": "Mason Jackson, after Thomas Dewell Scott (engraving)",
+      "published": "The Illustrated London News, 3 January 1863",
+      "license": "Public domain",
+      "on_screen_credit": "Illustrated London News, 1863 · Wikimedia Commons"
+    },
+    {
+      "file": "dadoba-pandurang-1882-iln.jpg",
+      "subject": "दादोबा पांडुरंग (Dadoba Pandurang)",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Dadoba_Pandurang.jpg",
+      "original_size": "421x512",
+      "original_sha256": "1efa9224e230ba4094fc9ace240286d666ddc25597769d3dfcfa07acdb0b2e6e",
+      "creator": "Unknown engraver",
+      "published": "The Illustrated London News, December 1882",
+      "license": "Public domain",
+      "on_screen_credit": "Illustrated London News, 1882 · Wikimedia Commons"
+    },
+    {
+      "file": "british-indian-empire-1909-imperial-gazetteer.jpg",
+      "subject": "Political Divisions of the Indian Empire, 1909 (historical map)",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:British_Indian_Empire_1909_Imperial_Gazetteer_of_India.jpg",
+      "original_size": "1498x1223",
+      "original_sha256": "8bbc37c808c7da9de7c97f38fe9751d5adc6886ea8b28c909815979847a54438",
+      "creator": "Edinburgh Geographical Institute; J. G. Bartholomew",
+      "published": "Imperial Gazetteer Atlas of India, Plate 20, Oxford University Press, 1909",
+      "license": "Public domain",
+      "on_screen_credit": "Imperial Gazetteer of India, 1909 · Wikimedia Commons",
+      "usage_note": "Colonial-era document. Show only as a historical map labelled 1909, never for present-day boundaries."
+    }
+  ],
+  "not_used": [
+    {
+      "subject": "Young Jagannath Shankar Sheth (1916 book)",
+      "reason": "Not approved (weaker attribution)."
+    },
+    {
+      "subject": "बाळशास्त्री जांभेकर",
+      "reason": "No authentic portrait found on Wikimedia Commons; use the silhouette with 'चित्र उपलब्ध नाही'."
+    }
+  ]
+}

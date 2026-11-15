@@ -12,10 +12,9 @@ import {
 import { CircularPresenter } from "../../components/CircularPresenter";
 import { DocBackground } from "../../components/history/DocBackground";
 import { DocTitle } from "../../components/history/DocTitle";
-import { ImagePlaceholder } from "../../components/history/ImagePlaceholder";
+import { ArchivalImage, ImagePlaceholder } from "../../components/history/ImagePlaceholder";
 import { SourceReference } from "../../components/history/SourceReference";
-import { Timeline } from "../../components/history/Timeline";
-import { MapPlaceholder } from "../../components/maps/MapPlaceholder";
+import { IndiaMap } from "../../components/maps/IndiaMap";
 import { EASE_OUT, progress } from "../../components/motion";
 import { WordSubtitles } from "../../components/subtitles/WordSubtitles";
 import { theme } from "../../components/theme";
@@ -28,8 +27,9 @@ import {
 // MPSC इतिहास — 16:9 documentary edit (PREVIEW, 1920×1080, 43 s).
 //
 // Same original recording and voice as the approved vertical Reel; the
-// vertical final is untouched. All historical pictures, maps and dates are
-// PLACEHOLDERS (red "प्लेसहोल्डर" tag) until the sources are approved.
+// vertical final is untouched. Historical images and map data are the ones
+// Sam approved (credits in public/images/history/credits.json and
+// public/maps/SOURCES.md); the book cover is still a placeholder.
 // Every on-screen statement comes from Sam's own words in the recording.
 
 export const DOC_WIDTH = 1920;
@@ -470,7 +470,9 @@ const BookPageCutaway: React.FC = () => {
 };
 
 // "समाजसुधारक, ब्रिटिशकालीन भारत, महाराष्ट्रातील चळवळी" — each topic appears
-// on its spoken word (19.55 s, 20.45 s, 22.05 s) with a placeholder visual.
+// on its spoken word (19.55 s, 20.45 s, 22.05 s) with an approved visual:
+// public-domain portraits and 1909 map (public/images/history/credits.json),
+// and today's Maharashtra from DataMeet data (public/maps/SOURCES.md).
 const SyllabusScene: React.FC = () => {
   const COL = (CONTENT_WIDTH - 2 * 40) / 3;
   const head = (at: number, text: string) => (
@@ -490,42 +492,63 @@ const SyllabusScene: React.FC = () => {
   return (
     <Content top={130}>
       <DocTitle kicker="या पुस्तकात काय आहे?" text="*संपूर्ण* इतिहास अभ्यासक्रम" fontSize={64} />
-      <div style={{ display: "flex", gap: 40, marginTop: 40 }}>
+      <div style={{ display: "flex", gap: 40, marginTop: 34 }}>
         <div style={{ width: COL }}>
           {head(47, "समाजसुधारक")}
-          <ImagePlaceholder
-            width={COL}
-            height={300}
-            caption="समाजसुधारकाचे चित्र"
-            kind="placeholder"
-            source="Wikimedia Commons — मान्यता प्रलंबित"
-            delay={50}
-          />
+          <div style={{ display: "flex", gap: 18, justifyContent: "center" }}>
+            <ArchivalImage
+              src="images/history/jagannath-shankarshet-1863-iln.jpg"
+              objectPosition="52% 14%"
+              width={(COL - 18) / 2}
+              height={300}
+              caption="जगन्नाथ शंकरशेट"
+              kind="verified"
+              source="ILN 1863"
+              showSource={false}
+              delay={50}
+            />
+            <ArchivalImage
+              src="images/history/dadoba-pandurang-1882-iln.jpg"
+              objectPosition="50% 30%"
+              width={(COL - 18) / 2}
+              height={300}
+              caption="दादोबा पांडुरंग"
+              kind="verified"
+              source="ILN 1882"
+              showSource={false}
+              delay={58}
+            />
+          </div>
+          <FadeIn at={62} style={{ marginTop: 12, display: "flex", justifyContent: "center" }}>
+            <SourceReference
+              kind="verified"
+              source="Illustrated London News 1863, 1882 · Wikimedia Commons"
+              fontSize={16}
+            />
+          </FadeIn>
         </div>
         <div style={{ width: COL }}>
           {head(74, "ब्रिटिशकालीन भारत")}
-          <MapPlaceholder
+          <ArchivalImage
+            src="images/history/british-indian-empire-1909-imperial-gazetteer.jpg"
+            objectPosition="45% 55%"
             width={COL}
-            height={330}
-            title="ब्रिटिशकालीन भारत"
-            kind="placeholder"
-            source="नकाशा स्रोत — मान्यता प्रलंबित"
+            height={(COL * 1223) / 1498}
+            caption="ब्रिटिश भारत — नकाशा, 1909"
+            kind="verified"
+            source="Imperial Gazetteer of India, 1909 · Wikimedia Commons"
             delay={76}
+            zoomPerFrame={0.0012}
           />
         </div>
         <div style={{ width: COL }}>
           {head(122, "महाराष्ट्रातील चळवळी")}
-          <Timeline
+          <IndiaMap
             width={COL}
-            events={[
-              { date: "____", label: "घटना १" },
-              { date: "____", label: "घटना २" },
-              { date: "____", label: "घटना ३" },
-            ]}
-            kind="placeholder"
-            source="तारखा — पडताळणी प्रलंबित"
+            height={COL * 0.82}
+            highlight="Maharashtra"
+            caption="महाराष्ट्र (आजच्या सीमा)"
             delay={124}
-            stagger={8}
           />
         </div>
       </div>
