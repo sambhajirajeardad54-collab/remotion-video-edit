@@ -21,4 +21,6 @@ export const theme = {
     "0 0 4px rgba(0,0,0,0.95), 0 6px 18px rgba(0,0,0,0.8), 3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000",
   // Mukta covers Marathi (Devanagari) and English. Loaded in fonts.ts.
   fontFamily: "Mukta, Helvetica, Arial, sans-serif",
+  // Documentary headlines and historical dates (loaded in fonts.ts).
+  headlineFontFamily: '"Noto Serif Devanagari", Mukta, serif',
 } as const;
