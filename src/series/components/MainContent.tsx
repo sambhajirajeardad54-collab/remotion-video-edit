@@ -1,0 +1,448 @@
+import { Video } from "@remotion/media";
+import React from "react";
+import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { assertNotReference } from "../../workflow/media";
+import { LAYOUT, SERIES } from "../config";
+import { segmentsOf, srcToOut, type Edl } from "../edl";
+import type { Beat } from "../episodes/ep01";
+import { Headline } from "./KineticTypography";
+import { Card, Chip, Connector, Icon, IconNode, ImageCard, useEnter } from "./MotionGraphics";
+
+const C = SERIES.colors;
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const G = { x: LAYOUT.margin, y: LAYOUT.graphicsTop, w: 1080 - LAYOUT.margin * 2, h: LAYOUT.graphicsBottom - LAYOUT.graphicsTop };
+
+// ------------------------------------------------------------ video card ---
+// Colour grade (applied to Sam's real footage, non-destructive): slight
+// contrast and depth, a touch cooler to keep skin natural (not orange), no
+// skin smoothing or sharpening.
+const GRADE = "url(#ep-grade) contrast(1.07) saturate(1.05) brightness(1.02)";
+
+const GradeFilter: React.FC = () => (
+  <svg width={0} height={0} style={{ position: "absolute" }}>
+    <filter id="ep-grade" colorInterpolationFilters="sRGB">
+      <feColorMatrix
+        type="matrix"
+        values="0.985 0 0 0 0
+                0 1 0 0 0
+                0 0 1.025 0 0.004
+                0 0 0 1 0"
+      />
+    </filter>
+  </svg>
+);
+
+export const VideoCard: React.FC<{
+  src: string;
+  edl: Edl;
+  offset: number;
+  source: { width: number; height: number; faceX: number; faceY: number };
+}> = ({ src, edl, offset, source }) => {
+  assertNotReference(src, "VideoCard");
+  const frame = useCurrentFrame();
+  const { x, y, w, h, radius } = LAYOUT.card;
+  const enter = interpolate(frame, [offset - 8, offset + 6], [0, 1], clamp);
+  // Fit the card's width; place the face at 34 % of the card height.
+  const scale = w / source.width;
+  const boxH = source.height * scale;
+  const top = Math.min(0, Math.max(h - boxH, h * 0.34 - source.faceY * boxH));
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        borderRadius: radius,
+        overflow: "hidden",
+        boxShadow: SERIES.shadow,
+        backgroundColor: "#ddd",
+        opacity: enter,
+        translate: `0px ${(1 - enter) * 80}px`,
+      }}
+    >
+      <GradeFilter />
+      {segmentsOf(edl).map((s, i) => {
+        // Alternate a subtle punch-in on every jump cut so cuts feel intentional.
+        const punch = i % 2 === 0 ? 1 : 1.08;
+        return (
+          <Sequence key={s.srcStart} from={offset + s.outStart} durationInFrames={s.srcEnd - s.srcStart} name={`Cut ${i + 1} (src ${s.srcStart}–${s.srcEnd})`}>
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                top,
+                width: w,
+                height: boxH,
+                scale: `${punch}`,
+                transformOrigin: `${source.faceX * 100}% ${source.faceY * 100}%`,
+              }}
+            >
+              <Video name="Sam (original footage)" src={staticFile(src)} trimBefore={s.srcStart} muted objectFit="cover" style={{ width: "100%", height: "100%", filter: GRADE }} />
+            </div>
+          </Sequence>
+        );
+      })}
+      {/* Gentle cinematic vignette for depth. */}
+      <AbsoluteFill style={{ boxShadow: "inset 0 0 120px rgba(0,0,0,0.22)", borderRadius: radius, pointerEvents: "none" }} />
+    </div>
+  );
+};
+
+// ----------------------------------------------------------------- beats ---
+type Rel = (sec: number) => number; // source seconds → frame inside the beat
+
+const Motto: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => {
+  const words = [
+    { t: "शिका", at: rel(1.28) },
+    { t: "संघटित व्हा", at: rel(1.8) },
+    { t: "संघर्ष करा", at: rel(2.54) },
+  ];
+  const by = useEnter(rel(4.28), 16);
+  return (
+    <>
+      <ImageCard src={image} x={G.x} y={G.y} w={380} h={G.h} position="50% 35%" />
+      <div style={{ position: "absolute", left: 480, top: G.y + 40, width: 540, display: "flex", flexDirection: "column", gap: 22 }}>
+        {words.map((w) => (
+          <MottoWord key={w.t} text={w.t} at={w.at} />
+        ))}
+        <div style={{ marginTop: 26, fontFamily: SERIES.font.marathi, fontWeight: 700, fontSize: 36, color: C.inkSoft, opacity: by, translate: `0px ${(1 - by) * 20}px` }}>
+          — डॉ. बाबासाहेब आंबेडकर
+        </div>
+      </div>
+    </>
+  );
+};
+
+const MottoWord: React.FC<{ text: string; at: number }> = ({ text, at }) => {
+  const s = useEnter(at, 15);
+  const frame = useCurrentFrame();
+  const line = interpolate(frame, [at + 4, at + 16], [0, 1], clamp);
+  return (
+    <div style={{ opacity: Math.min(1, s * 1.5), translate: `${(1 - s) * 60}px 0px` }}>
+      <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 800, fontSize: 84, color: C.ink, lineHeight: 1.1 }}>{text}</div>
+      <div style={{ height: 6, width: `${line * 70}%`, backgroundColor: C.accent, borderRadius: 3 }} />
+    </div>
+  );
+};
+
+const Constitution: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
+  <>
+    <ImageCard src={image} x={G.x} y={G.y} w={G.w} h={420} position="30% 45%" />
+    <div style={{ position: "absolute", left: G.x, top: G.y + 450, width: G.w }}>
+      <Headline text="मूलमंत्राचा गाभा → *आपलं संविधान*" size={64} delay={rel(7.68)} />
+    </div>
+  </>
+);
+
+const Values: React.FC<{ rel: Rel }> = ({ rel }) => (
+  <>
+    <div style={{ position: "absolute", left: G.x, top: G.y + 10, width: G.w }}>
+      <Headline text="संविधान आपल्याला *जगायला शिकवते*" size={60} delay={rel(9.2)} />
+    </div>
+    <div style={{ position: "absolute", left: G.x, top: G.y + 190, width: G.w, display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
+      <Chip icon="shield" text="स्वाभिमानाने" delay={rel(10.36)} />
+      <Chip icon="star" text="अभिमानाने" delay={rel(11.06)} />
+      <Chip icon="people" text="पाठ ताठ करून" delay={rel(11.74)} accent />
+    </div>
+  </>
+);
+
+const People: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
+  <>
+    <ImageCard src={image} x={G.x} y={G.y} w={G.w} h={G.h} position="50% 52%" />
+    <div style={{ position: "absolute", left: G.x + 30, top: G.y + 30, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 18 }}>
+      <Chip icon="people" text="जनसामान्यांपर्यंत" delay={rel(14.86)} />
+      <Chip icon="village" text="तळागाळातील लोकांपर्यंत" delay={rel(17.21)} accent />
+    </div>
+  </>
+);
+
+const Series100: React.FC<{ rel: Rel }> = ({ rel }) => {
+  const frame = useCurrentFrame();
+  const fill = Math.round(interpolate(frame, [rel(22.4), rel(23.6)], [1, 100], clamp));
+  const s = useEnter(0, 16);
+  return (
+    <>
+      <div style={{ position: "absolute", left: G.x, top: G.y, width: G.w }}>
+        <Headline text="संविधानावर *100 एपिसोडची* सिरीज" size={62} delay={rel(22.36)} />
+      </div>
+      <div style={{ position: "absolute", left: 540 - 250, top: G.y + 130, width: 380, display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: 8, scale: `${0.9 + 0.1 * s}`, opacity: s }}>
+        {Array.from({ length: 100 }, (_, i) => (
+          <div
+            key={i}
+            style={{
+              width: 30,
+              height: 30,
+              borderRadius: "50%",
+              backgroundColor: i === 0 ? C.accent : i < fill ? C.ink : "rgba(28,28,30,0.1)",
+              boxShadow: i === 0 ? `0 0 0 6px ${C.accentSoft}` : undefined,
+            }}
+          />
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 540 + 170, top: G.y + 200, fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 96, color: C.ink, lineHeight: 1 }}>
+        {fill}
+        <div style={{ fontSize: 26, fontWeight: 700, color: C.accent, letterSpacing: 2, marginTop: 8 }}>EP 01 ←</div>
+      </div>
+    </>
+  );
+};
+
+const MotherOfDemocracy: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
+  <>
+    <ImageCard src={image} x={G.x} y={G.y} w={G.w} h={G.h} position="50% 22%" />
+    <Card x={G.x + 60} y={G.y + G.h - 190} w={G.w - 120} delay={rel(26.2)} style={{ padding: "26px 30px" }}>
+      <div style={{ fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 60, color: C.ink, textAlign: "center" }}>
+        Mother of <span style={{ color: C.accent }}>Democracy</span>
+      </div>
+    </Card>
+  </>
+);
+
+const Framework: React.FC<{ rel: Rel; at: { panchayat: number; parliament: number; judiciary: number } }> = ({ rel, at }) => {
+  const frame = useCurrentFrame();
+  const hub = { x: 540, y: G.y + 215 };
+  const nodes = [
+    { icon: "village" as const, label: "पंचायत राज", x: 210, y: G.y + 445, t: at.panchayat },
+    { icon: "parliament" as const, label: "संसद", x: 540, y: G.y + 460, t: at.parliament },
+    { icon: "scales" as const, label: "न्यायपालिका", x: 870, y: G.y + 445, t: at.judiciary },
+  ];
+  const lines = rel(32.76);
+  return (
+    <>
+      <div style={{ position: "absolute", left: G.x, top: G.y - 10, width: G.w, opacity: 1 - interpolate(frame, [lines - 6, lines + 4], [0, 1], clamp) }}>
+        <Headline text="एवढा मोठा देश, *complex democracy*" size={60} delay={rel(28.1)} />
+      </div>
+      <IconNode icon="graph" label="Complex Democracy" x={hub.x} y={hub.y} delay={rel(29.0)} size={140} />
+      {nodes.map((n, i) => (
+        <Connector key={n.label} d={`M ${hub.x} ${hub.y + 75} C ${hub.x} ${hub.y + 170}, ${n.x} ${n.y - 170}, ${n.x} ${n.y - 66}`} delay={lines + i * 4} />
+      ))}
+      {nodes.map((n, i) => {
+        const on = interpolate(frame, [rel(n.t), rel(n.t) + 8], [0, 1], clamp);
+        return <IconNode key={n.label} icon={n.icon} label={n.label} x={n.x} y={n.y} delay={lines + 8 + i * 4} active={on} size={124} />;
+      })}
+      <div style={{ position: "absolute", left: G.x, top: G.y - 6, width: G.w, textAlign: "center", fontFamily: SERIES.font.ui, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: C.inkSoft, opacity: interpolate(frame, [lines, lines + 10], [0, 1], clamp) }}>
+        ADMINISTRATIVE FRAMEWORK
+      </div>
+    </>
+  );
+};
+
+const Rights: React.FC<{ rel: Rel; at: number[] }> = ({ rel, at }) => (
+  <>
+    <div style={{ position: "absolute", left: G.x, top: G.y + 10, width: G.w, display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
+      <Chip icon="shield" text="मूलभूत हक्क · Fundamental Rights" delay={rel(at[0])} />
+      <Chip icon="hands" text="मूलभूत कर्तव्ये · Fundamental Duties" delay={rel(at[1])} />
+      <Chip icon="compass" text="मार्गदर्शक तत्त्वे · DPSP" delay={rel(at[2])} />
+    </div>
+    <div style={{ position: "absolute", left: G.x, top: G.y + 430, width: G.w }}>
+      <Headline text="सगळं या *सिरीजमध्ये*" size={64} delay={rel(44.45)} />
+    </div>
+  </>
+);
+
+const Assembly: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
+  <>
+    <ImageCard src={image} x={G.x} y={G.y} w={G.w} h={G.h} position="50% 40%" />
+    <Card x={G.x + 60} y={G.y + G.h - 180} w={G.w - 120} delay={rel(47.0)} style={{ padding: "22px 30px" }}>
+      <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 800, fontSize: 56, color: C.ink, textAlign: "center" }}>
+        <span style={{ color: C.accent }}>संविधान सभेची</span> निर्मिती
+      </div>
+    </Card>
+  </>
+);
+
+const Exam: React.FC<{ rel: Rel; marksAt: number }> = ({ rel, marksAt }) => {
+  const frame = useCurrentFrame();
+  const m = rel(marksAt);
+  const marks = Math.round(interpolate(frame, [m, m + 14], [0, 15], clamp));
+  const full = interpolate(frame, [rel(58.52), rel(58.52) + 10], [0, 1], clamp);
+  return (
+    <>
+      <Card x={G.x} y={G.y} w={G.w} h={250} delay={rel(50.71)} style={{ display: "flex", alignItems: "center", gap: 34, padding: "0 40px", boxSizing: "border-box" }}>
+        <div style={{ width: 150, height: 160, borderRadius: 22, overflow: "hidden", boxShadow: SERIES.shadow, flexShrink: 0 }}>
+          <div style={{ height: 46, backgroundColor: C.accent, color: "#fff", fontFamily: SERIES.font.marathi, fontWeight: 800, fontSize: 28, textAlign: "center", lineHeight: "46px" }}>जानेवारी</div>
+          <div style={{ height: 114, backgroundColor: "#fff", fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 80, color: C.ink, textAlign: "center", lineHeight: "114px" }}>24</div>
+        </div>
+        <div>
+          <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 800, fontSize: 56, color: C.ink }}>MPSC गट-क</div>
+          <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 700, fontSize: 40, color: C.inkSoft }}>पूर्व परीक्षा</div>
+        </div>
+      </Card>
+      <Card x={G.x} y={G.y + 290} w={G.w} h={260} delay={m - 4} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 50px", boxSizing: "border-box" }}>
+        <div>
+          <div style={{ fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 52, color: C.ink }}>Polity</div>
+          <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 700, fontSize: 36, color: C.inkSoft }}>जवळपास गुण</div>
+        </div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 10, fontFamily: SERIES.font.ui, fontWeight: 900, color: full > 0.5 ? C.accent : C.ink }}>
+          <span style={{ fontSize: 150, lineHeight: 1 }}>{marks}</span>
+          <span style={{ fontSize: 60, opacity: full }}>/ 15</span>
+        </div>
+      </Card>
+    </>
+  );
+};
+
+const Follow: React.FC<{ rel: Rel }> = ({ rel }) => {
+  const frame = useCurrentFrame();
+  const press = rel(64.29);
+  const pressed = frame >= press && frame < press + 6;
+  const done = frame >= press + 4;
+  return (
+    <>
+      <div style={{ position: "absolute", left: G.x, top: G.y, width: G.w }}>
+        <Headline text="अशाच *दर्जेदार content* साठी" size={58} delay={rel(61.65)} />
+      </div>
+      <Card x={140} y={G.y + 150} w={800} h={330} delay={rel(63.4)} from="scale" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <div style={{ width: 96, height: 96, borderRadius: "50%", backgroundColor: C.ink, color: "#fff", fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 50, display: "flex", alignItems: "center", justifyContent: "center" }}>S</div>
+          <div style={{ fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 52, color: C.ink }}>Sam Xplains</div>
+        </div>
+        <div
+          style={{
+            width: 520,
+            height: 92,
+            borderRadius: 18,
+            backgroundColor: done ? "#e8e8ea" : C.accent,
+            color: done ? C.ink : "#fff",
+            fontFamily: SERIES.font.ui,
+            fontWeight: 800,
+            fontSize: 40,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 14,
+            scale: pressed ? "0.94" : "1",
+          }}
+        >
+          {done ? "Following ✓" : "Follow"}
+        </div>
+      </Card>
+    </>
+  );
+};
+
+const Share: React.FC<{ rel: Rel }> = ({ rel }) => {
+  const frame = useCurrentFrame();
+  const send = rel(68.85);
+  const fly = interpolate(frame, [rel(69.21), rel(69.21) + 14], [0, 1], clamp);
+  return (
+    <>
+      <div style={{ position: "absolute", left: G.x, top: G.y, width: G.w }}>
+        <Headline text="आवडलं असेल तर *शेअर करा*" size={60} delay={rel(66.6)} />
+      </div>
+      <Card x={140} y={G.y + 150} w={800} h={340} delay={rel(66.52)} style={{ padding: "34px 40px", boxSizing: "border-box" }}>
+        <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 700, fontSize: 34, color: C.inkSoft, marginBottom: 26 }}>पाठवा…</div>
+        <div style={{ display: "flex", gap: 46, alignItems: "center" }}>
+          {["मित्र 1", "मित्र 2"].map((n, i) => (
+            <FriendAvatar key={n} name={n} delay={send + i * 4} />
+          ))}
+          <div style={{ marginLeft: "auto", width: 110, height: 110, borderRadius: "50%", backgroundColor: C.accent, display: "flex", alignItems: "center", justifyContent: "center", translate: `${fly * 40}px ${-fly * 30}px`, rotate: `${fly * -12}deg` }}>
+            <svg width={56} height={56} viewBox="0 0 48 48" fill="none" stroke="#fff" strokeWidth={3.5} strokeLinejoin="round">
+              <path d="M5 23L43 6 33 43 23 27z M23 27L43 6" />
+            </svg>
+          </div>
+        </div>
+      </Card>
+    </>
+  );
+};
+
+const FriendAvatar: React.FC<{ name: string; delay: number }> = ({ name, delay }) => {
+  const s = useEnter(delay, 12);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+      <div style={{ width: 120, height: 120, borderRadius: "50%", backgroundColor: s > 0.5 ? C.accent : "#e8e8ea", display: "flex", alignItems: "center", justifyContent: "center", scale: `${1 + 0.08 * s}`, boxShadow: s > 0.5 ? `0 0 0 8px ${C.accentSoft}` : undefined }}>
+        <Icon name="people" size={60} color={s > 0.5 ? "#fff" : C.inkSoft} />
+      </div>
+      <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 700, fontSize: 30, color: C.ink }}>{name}</div>
+    </div>
+  );
+};
+
+const BeatView: React.FC<{ beat: Beat; rel: Rel }> = ({ beat, rel }) => {
+  switch (beat.kind) {
+    case "motto":
+      return <Motto rel={rel} image={beat.image} />;
+    case "constitution":
+      return <Constitution rel={rel} image={beat.image} />;
+    case "values":
+      return <Values rel={rel} />;
+    case "people":
+      return <People rel={rel} image={beat.image} />;
+    case "series100":
+      return <Series100 rel={rel} />;
+    case "motherOfDemocracy":
+      return <MotherOfDemocracy rel={rel} image={beat.image} />;
+    case "framework":
+      return <Framework rel={rel} at={beat.at} />;
+    case "rights":
+      return <Rights rel={rel} at={beat.at} />;
+    case "assembly":
+      return <Assembly rel={rel} image={beat.image} />;
+    case "exam":
+      return <Exam rel={rel} marksAt={beat.marksAt} />;
+    case "follow":
+      return <Follow rel={rel} />;
+    case "share":
+      return <Share rel={rel} />;
+  }
+};
+
+// Beat container: zoom-blur transition in and a short blur-out at the end.
+const BeatShell: React.FC<{ duration: number; children: React.ReactNode }> = ({ duration, children }) => {
+  const frame = useCurrentFrame();
+  const inP = interpolate(frame, [0, 10], [0, 1], clamp);
+  const outP = interpolate(frame, [duration - 7, duration], [0, 1], clamp);
+  return (
+    <AbsoluteFill
+      style={{
+        opacity: inP * (1 - outP),
+        scale: `${0.96 + 0.04 * inP + 0.05 * outP}`,
+        transformOrigin: `50% ${(G.y + G.h / 2) / 19.2}%`,
+        filter: inP < 1 || outP > 0 ? `blur(${(1 - inP) * 10 + outP * 10}px)` : undefined,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+export const BeatTrack: React.FC<{ beats: Beat[]; edl: Edl; offset: number }> = ({ beats, edl, offset }) => (
+  <>
+    {beats.map((b, i) => {
+      const from = srcToOut(edl, b.from);
+      const to = i + 1 < beats.length ? srcToOut(edl, beats[i + 1].from) : edl.keptFrames;
+      const rel: Rel = (sec) => srcToOut(edl, sec) - from;
+      return (
+        <Sequence key={b.kind} name={`Beat · ${b.kind}`} from={offset + from} durationInFrames={to - from}>
+          <BeatShell duration={to - from}>
+            <BeatView beat={b} rel={rel} />
+          </BeatShell>
+        </Sequence>
+      );
+    })}
+  </>
+);
+
+export const MainContent: React.FC<{
+  rawVideo: string;
+  edl: Edl;
+  beats: Beat[];
+  offset: number;
+  source: { width: number; height: number; faceX: number; faceY: number };
+}> = ({ rawVideo, edl, beats, offset, source }) => (
+  <>
+    <BeatTrack beats={beats} edl={edl} offset={offset} />
+    <Sequence name="Sam video card" from={offset - 8} durationInFrames={edl.keptFrames + 8}>
+      <VideoCardWrapper rawVideo={rawVideo} edl={edl} source={source} />
+    </Sequence>
+  </>
+);
+
+// Inside the wrapper Sequence, frame 8 = content start.
+const VideoCardWrapper: React.FC<{ rawVideo: string; edl: Edl; source: { width: number; height: number; faceX: number; faceY: number } }> = ({ rawVideo, edl, source }) => (
+  <VideoCard src={rawVideo} edl={edl} offset={8} source={source} />
+);

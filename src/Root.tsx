@@ -38,6 +38,8 @@ import {
   mpscHistorySchema,
 } from "./scenes/mpsc-history/MpscHistoryVideo";
 import { MpscHistoryThumbnail } from "./scenes/mpsc-history/MpscHistoryThumbnail";
+import { Episode01, episodeDuration } from "./series/Episode";
+import { EP01 } from "./series/episodes/ep01";
 import {
   IndianPolityReel,
   POLITY_DURATION,
@@ -177,6 +179,18 @@ export const RemotionRoot: React.FC = () => {
           fps={VIDEO_FPS}
           width={DOC_WIDTH}
           height={DOC_HEIGHT}
+        />
+      </Folder>
+
+      {/* SAM XPLAINS — 100-episode constitution series (src/series/). */}
+      <Folder name="Series">
+        <Composition
+          id="Episode01"
+          component={Episode01}
+          durationInFrames={episodeDuration(EP01)}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
         />
       </Folder>
 
