@@ -88,8 +88,8 @@ const NODES = [
 
 const Origins: React.FC<{ rel: Rel }> = ({ rel }) => {
   const frame = useCurrentFrame();
-  const top = S.y + 470;
-  const gap = 420 / (NODES.length - 1);
+  const top = S.y + 250;
+  const gap = 640 / (NODES.length - 1);
   const ticks = NODES.map((n) => rel(n.at));
   const idx = ticks.filter((t) => frame >= t).length - 1;
   const indicatorY = interpolate(frame, ticks, NODES.map((_, i) => top + i * gap), { ...clamp, easing: EASE });
@@ -99,20 +99,20 @@ const Origins: React.FC<{ rel: Rel }> = ({ rel }) => {
       <div style={{ position: "absolute", left: S.x, top: S.y, width: S.w }}>
         <DocTitle kicker="Constituent Assembly" text="*संविधान सभेची* मूळ संकल्पना" size={64} delay={rel(25.5)} />
       </div>
-      <DocImage src={IMG.mnRoy} x={S.x} y={S.y + 220} w={420} h={300} focus={[45, 40]} zoom={[1.05, 1.18]} tilt={[0, 8]} label="चित्र: Sam यांनी पुरवलेले" delay={rel(26.83)} grade="sepia(0.3)" />
-      <div style={{ position: "absolute", left: S.x + 20, top: S.y + 470, opacity: interpolate(frame, [rel(27.37), rel(27.8)], [0, 1], clamp) }}>
+      <DocImage src={IMG.mnRoy} x={S.x} y={S.y + 250} w={460} h={340} focus={[45, 40]} zoom={[1.05, 1.18]} tilt={[0, 8]} label="चित्र: Sam यांनी पुरवलेले" delay={rel(26.83)} grade="sepia(0.3)" />
+      <div style={{ position: "absolute", left: S.x + 20, top: S.y + 610, opacity: interpolate(frame, [rel(27.37), rel(27.8)], [0, 1], clamp) }}>
         <div style={{ padding: "6px 18px 8px", borderRadius: 10, backgroundColor: DOC.gold, color: DOC.navyDeep, fontFamily: DOC.serif, fontWeight: 800, fontSize: 32 }}>एम. एन. रॉय</div>
       </div>
       {/* vertical timeline on the right */}
-      <div style={{ position: "absolute", left: 560, top: top - 10, width: 6, height: 440 * lineP, borderRadius: 3, background: `linear-gradient(180deg, ${DOC.goldBright}, rgba(231,181,73,0.2))` }} />
+      <div style={{ position: "absolute", left: 560, top: top - 10, width: 6, height: 660 * lineP, borderRadius: 3, background: `linear-gradient(180deg, ${DOC.goldBright}, rgba(231,181,73,0.2))` }} />
       <div style={{ position: "absolute", left: 563 - 18, top: indicatorY - 18, width: 36, height: 36, borderRadius: "50%", backgroundColor: DOC.goldBright, boxShadow: "0 0 30px rgba(255,210,122,0.95)", opacity: idx >= 0 ? 1 : 0 }} />
       {NODES.map((n, i) => {
         const on = interpolate(frame, [ticks[i], ticks[i] + 8], [0, 1], clamp);
         return (
-          <div key={n.label} style={{ position: "absolute", left: 610, top: top + i * gap - 34, opacity: 0.25 + 0.75 * on, translate: `${(1 - on) * 30}px 0px` }}>
-            <div style={{ fontFamily: DOC.ui, fontWeight: 900, fontSize: 36, color: DOC.goldBright, lineHeight: 1 }}>{n.year || "—"}</div>
-            <div style={{ fontFamily: DOC.serif, fontWeight: 800, fontSize: 38, color: DOC.text, lineHeight: 1.2 }}>{n.label}</div>
-            {n.sub ? <div style={{ fontFamily: DOC.sans, fontWeight: 600, fontSize: 26, color: DOC.textSoft }}>{n.sub}</div> : null}
+          <div key={n.label} style={{ position: "absolute", left: 610, top: top + i * gap - 30, width: 420, display: "flex", alignItems: "baseline", gap: 14, flexWrap: "wrap", opacity: 0.25 + 0.75 * on, translate: `${(1 - on) * 30}px 0px` }}>
+            <span style={{ fontFamily: DOC.ui, fontWeight: 900, fontSize: 38, color: DOC.goldBright }}>{n.year || "•"}</span>
+            <span style={{ fontFamily: DOC.serif, fontWeight: 800, fontSize: 40, color: DOC.text, lineHeight: 1.4 }}>{n.label}</span>
+            {n.sub ? <div style={{ width: "100%", fontFamily: DOC.sans, fontWeight: 600, fontSize: 26, color: DOC.textSoft, marginTop: -6 }}>{n.sub}</div> : null}
           </div>
         );
       })}
