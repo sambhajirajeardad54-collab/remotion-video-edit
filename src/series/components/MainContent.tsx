@@ -6,7 +6,8 @@ import { LAYOUT, SERIES } from "../config";
 import { segmentsOf, srcToOut, type Edl } from "../edl";
 import type { Beat } from "../episodes/ep01";
 import { Headline } from "./KineticTypography";
-import { Card, Chip, Connector, Icon, IconNode, ImageCard, useEnter } from "./MotionGraphics";
+import { CinematicImage } from "./CinematicImage";
+import { Chip, Connector, Icon, IconNode, useEnter, Card } from "./MotionGraphics";
 
 const C = SERIES.colors;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -102,13 +103,13 @@ const Motto: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => {
   const by = useEnter(rel(4.28), 16);
   return (
     <>
-      <ImageCard src={image} x={G.x} y={G.y} w={380} h={G.h} position="50% 35%" />
+      <CinematicImage src={image} x={G.x} y={G.y} w={390} h={G.h} focus={[50, 30]} zoomFrom={1.05} zoomTo={1.2} tilt={[4, 10]} title="डॉ. *बाबासाहेब* आंबेडकर" titleAt={rel(3.9)} particles={16} />
       <div style={{ position: "absolute", left: 480, top: G.y + 40, width: 540, display: "flex", flexDirection: "column", gap: 22 }}>
         {words.map((w) => (
           <MottoWord key={w.t} text={w.t} at={w.at} />
         ))}
         <div style={{ marginTop: 26, fontFamily: SERIES.font.marathi, fontWeight: 700, fontSize: 36, color: C.inkSoft, opacity: by, translate: `0px ${(1 - by) * 20}px` }}>
-          — डॉ. बाबासाहेब आंबेडकर
+          — मूलमंत्र
         </div>
       </div>
     </>
@@ -129,19 +130,27 @@ const MottoWord: React.FC<{ text: string; at: number }> = ({ text, at }) => {
 
 const Constitution: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
   <>
-    <ImageCard src={image} x={G.x} y={G.y} w={G.w} h={420} position="30% 45%" />
-    <div style={{ position: "absolute", left: G.x, top: G.y + 450, width: G.w }}>
-      <Headline text="मूलमंत्राचा गाभा → *आपलं संविधान*" size={64} delay={rel(7.68)} />
-    </div>
+    <CinematicImage
+      src={image}
+      x={G.x}
+      y={G.y}
+      w={G.w}
+      h={G.h}
+      focus={[46, 56]}
+      zoomFrom={1.0}
+      zoomTo={1.16}
+      tilt={[8, -6]}
+      kicker="खरा गाभा"
+      title="*आपलं संविधान*"
+      titleAt={rel(7.68)}
+    />
   </>
 );
 
-const Values: React.FC<{ rel: Rel }> = ({ rel }) => (
+const Values: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
   <>
-    <div style={{ position: "absolute", left: G.x, top: G.y + 10, width: G.w }}>
-      <Headline text="संविधान आपल्याला *जगायला शिकवते*" size={60} delay={rel(9.2)} />
-    </div>
-    <div style={{ position: "absolute", left: G.x, top: G.y + 190, width: G.w, display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
+    <CinematicImage src={image} x={G.x} y={G.y} w={G.w} h={G.h} focus={[50, 50]} zoomFrom={1.02} zoomTo={1.12} tilt={[-6, 6]} title="संविधान *जगायला शिकवते*" titleAt={rel(12.96)} particles={26} />
+    <div style={{ position: "absolute", left: G.x + 28, top: G.y + 250, display: "flex", flexDirection: "row", flexWrap: "wrap", width: 1000, alignItems: "flex-start", gap: 16, scale: "0.82", transformOrigin: "0% 0%" }}>
       <Chip icon="shield" text="स्वाभिमानाने" delay={rel(10.36)} />
       <Chip icon="star" text="अभिमानाने" delay={rel(11.06)} />
       <Chip icon="people" text="पाठ ताठ करून" delay={rel(11.74)} accent />
@@ -151,7 +160,7 @@ const Values: React.FC<{ rel: Rel }> = ({ rel }) => (
 
 const People: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
   <>
-    <ImageCard src={image} x={G.x} y={G.y} w={G.w} h={G.h} position="50% 52%" />
+    <CinematicImage src={image} x={G.x} y={G.y} w={G.w} h={G.h} focus={[50, 58]} zoomFrom={1.04} zoomTo={1.18} tilt={[6, 8]} highlight={{ x: 4, y: 40, w: 92, h: 52, at: rel(17.21) }} />
     <div style={{ position: "absolute", left: G.x + 30, top: G.y + 30, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 18 }}>
       <Chip icon="people" text="जनसामान्यांपर्यंत" delay={rel(14.86)} />
       <Chip icon="village" text="तळागाळातील लोकांपर्यंत" delay={rel(17.21)} accent />
@@ -192,16 +201,36 @@ const Series100: React.FC<{ rel: Rel }> = ({ rel }) => {
 
 const MotherOfDemocracy: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
   <>
-    <ImageCard src={image} x={G.x} y={G.y} w={G.w} h={G.h} position="50% 22%" />
-    <Card x={G.x + 60} y={G.y + G.h - 190} w={G.w - 120} delay={rel(26.2)} style={{ padding: "26px 30px" }}>
-      <div style={{ fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 60, color: C.ink, textAlign: "center" }}>
-        Mother of <span style={{ color: C.accent }}>Democracy</span>
-      </div>
-    </Card>
+    <CinematicImage src={image} x={G.x} y={G.y} w={G.w} h={G.h} focus={[50, 20]} zoomFrom={1.12} zoomTo={1.32} tilt={[-8, -6]} kicker="भारत" title="Mother of *Democracy*" titleAt={rel(26.2)} />
   </>
 );
 
-const Framework: React.FC<{ rel: Rel; at: { panchayat: number; parliament: number; judiciary: number } }> = ({ rel, at }) => {
+const JudiciaryZoom: React.FC<{ image: string; at: number; fromX: number; fromY: number }> = ({ image, at, fromX, fromY }) => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [at, at + 14], [0, 1], { ...clamp, easing: (t) => 1 - Math.pow(1 - t, 3) });
+  if (frame < at) return null;
+  const cx = fromX + (540 - fromX) * p;
+  const cy = fromY + (G.y + G.h / 2 - fromY) * p;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: cx - (G.w / 2) * (0.12 + 0.88 * p),
+        top: cy - (G.h / 2) * (0.12 + 0.88 * p),
+        width: G.w * (0.12 + 0.88 * p),
+        height: G.h * (0.12 + 0.88 * p),
+        borderRadius: 30 + 200 * (1 - p),
+        overflow: "hidden",
+      }}
+    >
+      <Sequence from={at} layout="none">
+        <CinematicImage src={image} x={0} y={0} w={G.w} h={G.h} focus={[50, 30]} zoomFrom={1.15} zoomTo={1.3} tilt={[0, 0]} kicker="Judiciary" title="*सर्वोच्च* न्यायालय" titleAt={6} particles={14} />
+      </Sequence>
+    </div>
+  );
+};
+
+const Framework: React.FC<{ rel: Rel; at: { panchayat: number; parliament: number; judiciary: number }; judiciaryImage?: string }> = ({ rel, at, judiciaryImage }) => {
   const frame = useCurrentFrame();
   const hub = { x: 540, y: G.y + 215 };
   const nodes = [
@@ -226,6 +255,8 @@ const Framework: React.FC<{ rel: Rel; at: { panchayat: number; parliament: numbe
       <div style={{ position: "absolute", left: G.x, top: G.y - 6, width: G.w, textAlign: "center", fontFamily: SERIES.font.ui, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: C.inkSoft, opacity: interpolate(frame, [lines, lines + 10], [0, 1], clamp) }}>
         ADMINISTRATIVE FRAMEWORK
       </div>
+      {/* "judiciary": zoom through the न्यायपालिका node into the Supreme Court. */}
+      {judiciaryImage ? <JudiciaryZoom image={judiciaryImage} at={rel(at.judiciary) + 6} fromX={870} fromY={G.y + 445} /> : null}
     </>
   );
 };
@@ -245,12 +276,7 @@ const Rights: React.FC<{ rel: Rel; at: number[] }> = ({ rel, at }) => (
 
 const Assembly: React.FC<{ rel: Rel; image: string }> = ({ rel, image }) => (
   <>
-    <ImageCard src={image} x={G.x} y={G.y} w={G.w} h={G.h} position="50% 40%" />
-    <Card x={G.x + 60} y={G.y + G.h - 180} w={G.w - 120} delay={rel(47.0)} style={{ padding: "22px 30px" }}>
-      <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 800, fontSize: 56, color: C.ink, textAlign: "center" }}>
-        <span style={{ color: C.accent }}>संविधान सभेची</span> निर्मिती
-      </div>
-    </Card>
+    <CinematicImage src={image} x={G.x} y={G.y} w={G.w} h={G.h} focus={[62, 42]} zoomFrom={1.02} zoomTo={1.2} tilt={[6, -10]} highlight={{ x: 58, y: 18, w: 38, h: 46, at: rel(46.9), label: "मसुदा" }} kicker="Constituent Assembly" title="*संविधान सभेची* निर्मिती" titleAt={rel(47.0)} />
   </>
 );
 
@@ -369,7 +395,7 @@ const BeatView: React.FC<{ beat: Beat; rel: Rel }> = ({ beat, rel }) => {
     case "constitution":
       return <Constitution rel={rel} image={beat.image} />;
     case "values":
-      return <Values rel={rel} />;
+      return <Values rel={rel} image={beat.image} />;
     case "people":
       return <People rel={rel} image={beat.image} />;
     case "series100":
@@ -377,7 +403,7 @@ const BeatView: React.FC<{ beat: Beat; rel: Rel }> = ({ beat, rel }) => {
     case "motherOfDemocracy":
       return <MotherOfDemocracy rel={rel} image={beat.image} />;
     case "framework":
-      return <Framework rel={rel} at={beat.at} />;
+      return <Framework rel={rel} at={beat.at} judiciaryImage={beat.image} />;
     case "rights":
       return <Rights rel={rel} at={beat.at} />;
     case "assembly":

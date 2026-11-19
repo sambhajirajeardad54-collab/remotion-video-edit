@@ -12,11 +12,11 @@ export type Cap = { text: string; from: number; to: number; check?: boolean };
 export type Beat =
   | { kind: "motto"; from: number; image: string }
   | { kind: "constitution"; from: number; image: string }
-  | { kind: "values"; from: number }
+  | { kind: "values"; from: number; image: string }
   | { kind: "people"; from: number; image: string }
   | { kind: "series100"; from: number }
   | { kind: "motherOfDemocracy"; from: number; image: string }
-  | { kind: "framework"; from: number; at: { panchayat: number; parliament: number; judiciary: number } }
+  | { kind: "framework"; from: number; image?: string; at: { panchayat: number; parliament: number; judiciary: number } }
   | { kind: "rights"; from: number; at: number[] }
   | { kind: "assembly"; from: number; image: string }
   | { kind: "exam"; from: number; marksAt: number }
@@ -70,12 +70,12 @@ export const EP01 = {
   ] as Cap[],
   beats: [
     { kind: "motto", from: 1.12, image: "images/episode-01/ambedkar-writing.jpg" },
-    { kind: "constitution", from: 6.3, image: "images/episode-01/constitution-book-parliament.jpg" },
-    { kind: "values", from: 9.06 },
+    { kind: "constitution", from: 6.3, image: "images/episode-01/constitution-parliament-vertical.jpg" },
+    { kind: "values", from: 9.06, image: "images/episode-01/preamble-page.jpg" },
     { kind: "people", from: 13.6, image: "images/episode-01/citizens-parliament.jpg" },
     { kind: "series100", from: 20.9 },
     { kind: "motherOfDemocracy", from: 25.36, image: "images/episode-01/constitution-parliament-vertical.jpg" },
-    { kind: "framework", from: 27.72, at: { panchayat: 34.69, parliament: 36.33, judiciary: 37.57 } },
+    { kind: "framework", from: 27.72, image: "images/episode-01/supreme-court.jpg", at: { panchayat: 34.69, parliament: 36.33, judiciary: 37.57 } },
     { kind: "rights", from: 38.95, at: [40.24, 40.96, 42.75, 43.19] },
     { kind: "assembly", from: 46.41, image: "images/episode-01/constituent-assembly.jpg" },
     { kind: "exam", from: 49.55, marksAt: 56.78 },
