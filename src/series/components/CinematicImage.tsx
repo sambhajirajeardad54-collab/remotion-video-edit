@@ -1,5 +1,6 @@
 import React from "react";
 import { Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { DECKLE, PushPin } from "../../components/polity/PaperKit";
 import { SERIES } from "../config";
 
 // Animated illustration for narration beats (never a static picture):
@@ -70,17 +71,27 @@ export const CinematicImage: React.FC<{
   const sweep = interpolate(t, [10, 55], [-0.4, 1.4], clamp);
   const lightPulse = 0.85 + 0.15 * Math.sin(t / 22);
 
+  const mount = 14; // cream paper border
+  const land = interpolate(t, [0, 22], [0, 1], { ...clamp, easing: ease });
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, height: h, perspective: 1400 }}>
       <div
         style={{
           position: "absolute",
           inset: 0,
-          borderRadius: 30,
+          transform: `rotateX(${rotX}deg) rotateY(${rotY}deg) rotate(${(1 - land) * -5 - 1}deg) translateY(${(1 - land) * -60}px)`,
+          opacity: Math.min(1, land * 2),
+          filter: "drop-shadow(0 28px 28px rgba(0,0,0,0.30)) drop-shadow(0 6px 8px rgba(0,0,0,0.18))",
+        }}
+      >
+      <div style={{ position: "absolute", inset: 0, clipPath: DECKLE, background: "linear-gradient(160deg, #fffaf0, #f4ecd8 60%, #e2d6b8)" }} />
+      <div
+        style={{
+          position: "absolute",
+          inset: mount,
+          borderRadius: 6,
           overflow: "hidden",
-          transform: `rotateX(${rotX}deg) rotateY(${rotY}deg)`,
-          boxShadow: "0 30px 70px rgba(15,15,25,0.28), 0 6px 16px rgba(15,15,25,0.15)",
-          clipPath: `inset(${(1 - reveal) * 50}% ${(1 - reveal) * 8}% ${(1 - reveal) * 50}% ${(1 - reveal) * 8}% round 30px)`,
+          clipPath: `inset(${(1 - reveal) * 50}% 0 ${(1 - reveal) * 50}% 0)`,
           backgroundColor: "#111",
         }}
       >
@@ -186,6 +197,10 @@ export const CinematicImage: React.FC<{
             {label}
           </div>
         ) : null}
+      </div>
+      <div style={{ position: "absolute", left: "50%", top: -10, translate: "-50% 0px" }}>
+        <PushPin size={38} />
+      </div>
       </div>
     </div>
   );

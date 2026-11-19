@@ -108,6 +108,9 @@ export const Headline: React.FC<{ text: string; size?: number; delay?: number; a
             style={{
               display: "inline-block",
               color: w.key ? C.accent : C.ink,
+              fontFamily: w.key ? SERIES.font.hand : undefined,
+              fontWeight: w.key ? 700 : 800,
+              fontSize: w.key ? size * 1.08 : size,
               opacity: p,
               translate: `0px ${(1 - p) * 26}px`,
               filter: p < 1 ? `blur(${(1 - p) * 6}px)` : undefined,

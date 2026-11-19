@@ -8,6 +8,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { DECKLE, GraphPaperDesk, PushPin } from "../../components/polity/PaperKit";
 import { SERIES } from "../config";
 
 // Minimal explainer kit (reference: off-white canvas, charcoal type, black
@@ -23,7 +24,10 @@ export const useEnter = (delay = 0, damping = 16) => {
 };
 
 // Off-white canvas with a subtle grid and a slow drift (parallax depth).
-export const SeriesBackground: React.FC = () => {
+export const SeriesBackground: React.FC = () => <GraphPaperDesk />;
+
+// (previous minimal off-white canvas, kept for reference / other series)
+export const MinimalBackground: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg, overflow: "hidden" }}>
@@ -215,13 +219,22 @@ export const Card: React.FC<{
         translate: t,
         scale: from === "scale" ? `${0.85 + 0.15 * s}` : undefined,
         opacity: Math.min(1, s * 1.5),
-        backgroundColor: C.card,
-        borderRadius: 26,
-        boxShadow: SERIES.shadow,
-        ...style,
+        rotate: `${(1 - s) * -4 - 0.8}deg`,
+        filter: "drop-shadow(0 22px 24px rgba(0,0,0,0.26)) drop-shadow(0 5px 6px rgba(0,0,0,0.16))",
       }}
     >
-      {children}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          clipPath: DECKLE,
+          background: `linear-gradient(160deg, #fffaf0, ${C.card} 60%, #e9dfc4)`,
+        }}
+      />
+      <div style={{ position: "relative", width: "100%", height: "100%", boxSizing: "border-box", ...style }}>{children}</div>
+      <div style={{ position: "absolute", left: "50%", top: -10, translate: "-50% 0px" }}>
+        <PushPin />
+      </div>
     </div>
   );
 };
@@ -296,21 +309,22 @@ export const Chip: React.FC<{ icon?: IconName; text: string; delay: number; acce
         display: "inline-flex",
         alignItems: "center",
         gap: 16,
-        padding: icon ? "12px 30px 14px 14px" : "14px 30px",
-        borderRadius: 999,
-        backgroundColor: accent ? C.accent : C.card,
-        boxShadow: SERIES.shadow,
+        padding: icon ? "14px 34px 16px 16px" : "16px 34px",
+        clipPath: DECKLE,
+        backgroundColor: accent ? "#151515" : "#ffffff",
+        filter: "drop-shadow(0 10px 12px rgba(0,0,0,0.22))",
+        rotate: `${accent ? 1.5 : -1.5}deg`,
         scale: `${0.7 + 0.3 * s}`,
         opacity: Math.min(1, s * 1.5),
-        translate: `0px ${(1 - s) * 24}px`,
+        translate: `${(1 - s) * -160}px 0px`,
       }}
     >
       {icon ? (
-        <div style={{ width: 76, height: 76, borderRadius: "50%", backgroundColor: accent ? "#fff" : C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icon name={icon} size={42} color={accent ? C.accent : "#fff"} />
+        <div style={{ width: 76, height: 76, borderRadius: "50%", backgroundColor: accent ? C.accent : C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Icon name={icon} size={42} color="#fff" />
         </div>
       ) : null}
-      <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 800, fontSize: 48, color: accent ? "#fff" : C.ink, whiteSpace: "nowrap" }}>{text}</div>
+      <div style={{ fontFamily: SERIES.font.marathi, fontWeight: 800, fontSize: 48, color: accent ? "#19d3c5" : C.ink, whiteSpace: "nowrap" }}>{text}</div>
     </div>
   );
 };

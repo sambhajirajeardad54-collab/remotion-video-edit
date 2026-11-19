@@ -2,6 +2,7 @@ import { AbsoluteFill, Sequence } from "remotion";
 import { LAYOUT } from "../config";
 import { srcToOut, type Edl } from "../edl";
 import type { Cap } from "../episodes/ep01";
+import { DECKLE } from "../../components/polity/PaperKit";
 import { KineticLine } from "./KineticTypography";
 
 // Episode subtitles: one line at a time in the band between the graphics and
@@ -29,7 +30,9 @@ export const EpisodeSubtitles: React.FC<{ captions: Cap[]; edl: Edl; offset: num
               justifyContent: "center",
             }}
           >
-            <KineticLine text={c.text} span={Math.min(to - from, 60)} fontSize={50} width={1080 - LAYOUT.margin * 2} exitAt={to - from - 5} />
+            <div style={{ clipPath: DECKLE, backgroundColor: "rgba(255,255,255,0.95)", padding: "12px 24px 16px", rotate: "-0.8deg", filter: "drop-shadow(0 8px 10px rgba(0,0,0,0.16))" }}>
+              <KineticLine text={c.text} span={Math.min(to - from, 60)} fontSize={48} width={1080 - LAYOUT.margin * 2 - 48} exitAt={to - from - 5} />
+            </div>
           </div>
         </Sequence>
       );

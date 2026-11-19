@@ -163,6 +163,9 @@ const deckle = (() => {
   return `polygon(${pts.join(",")})`;
 })();
 
+// Shared deckle (torn paper) edge, also used by the SAM XPLAINS series kit.
+export const DECKLE = deckle;
+
 export const PushPin: React.FC<{ size?: number }> = ({ size = 34 }) => (
   <div
     style={{

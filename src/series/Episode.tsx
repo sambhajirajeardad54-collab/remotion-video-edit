@@ -1,4 +1,6 @@
 import { AbsoluteFill, Sequence } from "remotion";
+import "../components/polity/fonts";
+import { NegativeFlash } from "../components/polity/PaperKit";
 import { AudioEnhancement, type Sfx } from "./components/AudioEnhancement";
 import { EpisodeOutro } from "./components/EpisodeOutro";
 import { IntroAnimation } from "./components/IntroAnimation";
@@ -27,6 +29,8 @@ export const Episode: React.FC<{ ep: EpisodeData }> = ({ ep }) => {
     { name: "whoosh", at: offset - 12, volume: 0.22 },
     ...beatStarts.slice(1).map((f) => ({ name: "whoosh", at: f - 10, volume: 0.13 })),
     { name: "whoosh", at: contentEnd - 10, volume: 0.2 },
+    ...beatStarts.map((f) => ({ name: "paper-slide", at: f + 2, volume: 0.3, frames: 18 })),
+    ...beatStarts.map((f) => ({ name: "pin-tap", at: f + 14, volume: 0.22, frames: 6 })),
     { name: "impact-soft", at: contentEnd + 14, volume: 0.24, frames: 45 },
     { name: "tick", at: contentEnd + 36, volume: 0.22, frames: 8 },
   ];
@@ -41,6 +45,14 @@ export const Episode: React.FC<{ ep: EpisodeData }> = ({ ep }) => {
       <Sequence name="Outro · episode complete" from={contentEnd}>
         <EpisodeOutro episode={ep.number} />
       </Sequence>
+      {/* Reference-style negative flash on the two big moments. */}
+      {ep.beats
+        .filter((b) => b.kind === "series100" || b.kind === "assembly")
+        .map((b) => (
+          <Sequence key={`flash-${b.kind}`} name="Negative flash" from={offset + srcToOut(ep.edl, b.from) - 2} durationInFrames={6}>
+            <NegativeFlash />
+          </Sequence>
+        ))}
       <AudioEnhancement voice={ep.voice} voiceFrom={offset} voiceFrames={ep.edl.keptFrames} sfx={sfx} />
     </AbsoluteFill>
   );

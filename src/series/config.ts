@@ -9,20 +9,24 @@ export const SERIES = {
   introFrames: 75, // 2.5 s opening
   outroFrames: 105, // 3.5 s end card
   colors: {
-    bg: "#f3f3f1", // off-white
-    grid: "rgba(28,28,30,0.055)",
-    ink: "#1c1c1e", // charcoal
-    inkSoft: "#5f6066",
-    card: "#ffffff",
-    accent: "#2563eb", // series blue
-    accentSoft: "rgba(37,99,235,0.10)",
-    gold: "#f59e0b", // numbers and dates only
+    // Paper-desk identity (reference: graph-paper desk, pinned paper,
+    // black bold type, turquoise handwritten accents).
+    bg: "#ececec",
+    grid: "rgba(60,60,60,0.16)",
+    ink: "#111111",
+    inkSoft: "#3a3a3a",
+    card: "#fbf6e8", // cream paper
+    accent: "#0fb5a8", // turquoise
+    accentSoft: "rgba(25,211,197,0.18)",
+    gold: "#facc15", // highlights only
   },
   font: {
     ui: "Montserrat, Mukta, sans-serif",
     marathi: "Mukta, Montserrat, sans-serif",
+    hand: "Kalam, Mukta, cursive", // turquoise Marathi accents
+    script: '"Great Vibes", Kalam, cursive', // turquoise English accents
   },
-  shadow: "0 18px 40px rgba(20,20,30,0.12), 0 3px 10px rgba(20,20,30,0.08)",
+  shadow: "0 28px 50px rgba(0,0,0,0.22), 0 6px 14px rgba(0,0,0,0.16)",
 } as const;
 
 // Layout of every episode (1080×1920): graphics on top, captions in the

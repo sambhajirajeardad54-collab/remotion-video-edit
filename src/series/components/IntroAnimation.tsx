@@ -32,8 +32,8 @@ export const IntroAnimation: React.FC<{ episode: number; title: string }> = ({ e
           <div style={{ fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 64, letterSpacing: track, color: C.ink, opacity: brand }}>
             {SERIES.brand}
           </div>
-          <div style={{ fontFamily: SERIES.font.ui, fontWeight: 600, fontSize: 30, letterSpacing: 12, color: C.inkSoft, opacity: presents, textTransform: "uppercase" }}>
-            Presents
+          <div style={{ fontFamily: SERIES.font.script, fontSize: 92, color: C.accent, marginTop: -40, clipPath: `inset(0 ${(1 - presents) * 100}% 0 0)` }}>
+            presents
           </div>
           <div style={{ height: 30 }} />
           <EpisodeNumber episode={episode} delay={16} />

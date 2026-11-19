@@ -5,6 +5,7 @@ import { assertNotReference } from "../../workflow/media";
 import { LAYOUT, SERIES } from "../config";
 import { segmentsOf, srcToOut, type Edl } from "../edl";
 import type { Beat } from "../episodes/ep01";
+import { DECKLE, PuzzleWord, PushPin } from "../../components/polity/PaperKit";
 import { Headline } from "./KineticTypography";
 import { CinematicImage } from "./CinematicImage";
 import { Chip, Connector, Icon, IconNode, useEnter, Card } from "./MotionGraphics";
@@ -51,16 +52,30 @@ export const VideoCard: React.FC<{
     <div
       style={{
         position: "absolute",
-        left: x,
-        top: y,
-        width: w,
-        height: h,
-        borderRadius: radius,
-        overflow: "hidden",
-        boxShadow: SERIES.shadow,
-        backgroundColor: "#ddd",
+        left: x - 14,
+        top: y - 14,
+        width: w + 28,
+        height: h + 28,
         opacity: enter,
         translate: `0px ${(1 - enter) * 80}px`,
+        rotate: "-0.6deg",
+        filter: "drop-shadow(0 26px 26px rgba(0,0,0,0.28)) drop-shadow(0 6px 8px rgba(0,0,0,0.16))",
+      }}
+    >
+      <div style={{ position: "absolute", inset: 0, clipPath: DECKLE, background: "linear-gradient(160deg, #fffaf0, #f4ecd8 60%, #e2d6b8)" }} />
+      <div style={{ position: "absolute", left: "50%", top: -12, translate: "-50% 0px", zIndex: 2 }}>
+        <PushPin size={40} />
+      </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 14,
+        top: 14,
+        width: w,
+        height: h,
+        borderRadius: radius * 0.25,
+        overflow: "hidden",
+        backgroundColor: "#ddd",
       }}
     >
       <GradeFilter />
@@ -86,7 +101,8 @@ export const VideoCard: React.FC<{
         );
       })}
       {/* Gentle cinematic vignette for depth. */}
-      <AbsoluteFill style={{ boxShadow: "inset 0 0 120px rgba(0,0,0,0.22)", borderRadius: radius, pointerEvents: "none" }} />
+      <AbsoluteFill style={{ boxShadow: "inset 0 0 120px rgba(0,0,0,0.22)", pointerEvents: "none" }} />
+    </div>
     </div>
   );
 };
@@ -191,9 +207,11 @@ const Series100: React.FC<{ rel: Rel }> = ({ rel }) => {
           />
         ))}
       </div>
-      <div style={{ position: "absolute", left: 540 + 170, top: G.y + 200, fontFamily: SERIES.font.ui, fontWeight: 900, fontSize: 96, color: C.ink, lineHeight: 1 }}>
-        {fill}
-        <div style={{ fontSize: 26, fontWeight: 700, color: C.accent, letterSpacing: 2, marginTop: 8 }}>EP 01 ←</div>
+      <div style={{ position: "absolute", left: 540 + 120, top: G.y + 130 }}>
+        <PuzzleWord text="100" width={300} height={250} fontSize={150} delay={rel(23.3)} />
+      </div>
+      <div style={{ position: "absolute", left: 540 + 150, top: G.y + 400, fontFamily: SERIES.font.hand, fontWeight: 700, fontSize: 44, color: C.accent }}>
+        एपिसोड · {fill}
       </div>
     </>
   );
@@ -420,15 +438,16 @@ const BeatView: React.FC<{ beat: Beat; rel: Rel }> = ({ beat, rel }) => {
 // Beat container: zoom-blur transition in and a short blur-out at the end.
 const BeatShell: React.FC<{ duration: number; children: React.ReactNode }> = ({ duration, children }) => {
   const frame = useCurrentFrame();
-  const inP = interpolate(frame, [0, 10], [0, 1], clamp);
-  const outP = interpolate(frame, [duration - 7, duration], [0, 1], clamp);
+  // Reference whip pan: in from the right, out to the left, motion blur.
+  const inP = interpolate(frame, [0, 10], [0, 1], { ...clamp, easing: (t) => 1 - Math.pow(1 - t, 3) });
+  const outP = interpolate(frame, [duration - 8, duration], [0, 1], { ...clamp, easing: (t) => t * t * t });
+  const blur = (1 - inP) * 24 + outP * 30;
   return (
     <AbsoluteFill
       style={{
-        opacity: inP * (1 - outP),
-        scale: `${0.96 + 0.04 * inP + 0.05 * outP}`,
-        transformOrigin: `50% ${(G.y + G.h / 2) / 19.2}%`,
-        filter: inP < 1 || outP > 0 ? `blur(${(1 - inP) * 10 + outP * 10}px)` : undefined,
+        opacity: Math.min(1, inP * 1.4) * (1 - outP * 0.5),
+        translate: `${(1 - inP) * 700 - outP * 900}px 0px`,
+        filter: blur > 0.3 ? `blur(${blur}px)` : undefined,
       }}
     >
       {children}
