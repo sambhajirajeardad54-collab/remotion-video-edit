@@ -5,7 +5,8 @@ import { assertNotReference } from "../../workflow/media";
 import { pad2, SERIES } from "../config";
 import { srcToOut } from "../edl";
 import { EP02 } from "../episodes/ep02";
-import { clamp, DocTitle, EASE, LightSweep, NavyBackground, useSpring } from "./DocKit";
+import { GraphPaperDesk } from "../../components/polity/PaperKit";
+import { clamp, DocTitle, EASE, LightSweep, useSpring } from "./DocKit";
 import { DocCaptions, DocFaceCam, DocFacts } from "./DocPresenter";
 import { DocBeatView } from "./DocScenes";
 import { DOC } from "./theme";
@@ -59,15 +60,14 @@ const DocOutro: React.FC<{ episode: number }> = ({ episode }) => {
   const tick = interpolate(frame, [14, 30], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
-      <NavyBackground />
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 30 }}>
-        <DocTitle text="SAM *XPLAINS*" size={96} />
+        <DocTitle text="SAM *XPLAINS*" size={96} onLight />
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <svg width={62} height={62} viewBox="0 0 64 64">
             <circle cx={32} cy={32} r={29} fill={DOC.goldBright} />
             <path d="M18 33 L28 43 L47 22" fill="none" stroke={DOC.navyDeep} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} />
           </svg>
-          <div style={{ fontFamily: DOC.ui, fontWeight: 800, fontSize: 46, letterSpacing: 2, color: DOC.text }}>EPISODE {pad2(episode)} COMPLETE</div>
+          <div style={{ fontFamily: DOC.ui, fontWeight: 800, fontSize: 46, letterSpacing: 2, color: DOC.ink }}>EPISODE {pad2(episode)} COMPLETE</div>
         </div>
         <div style={{ marginTop: 20, padding: "20px 46px", borderRadius: 999, backgroundColor: DOC.goldBright, color: DOC.navyDeep, fontFamily: DOC.ui, fontWeight: 900, fontSize: 40, scale: `${s}` }}>
           {episode >= SERIES.totalEpisodes ? "Thank you for watching" : `Follow for Episode ${pad2(episode + 1)}`}
@@ -85,8 +85,10 @@ export const DocEpisode: React.FC<{ ep: Ep }> = ({ ep }) => {
   const colourAt = ep.captions.filter((c) => COLOUR_RE.test(c.text)).map((c) => srcToOut(edl, c.from));
   const end = edl.keptFrames;
   return (
-    <AbsoluteFill style={{ backgroundColor: DOC.navyDeep }}>
-      <NavyBackground />
+    <AbsoluteFill>
+      {/* LOCKED background layer: the original light-grey grid desk,
+          unchanged. Everything below is drawn as separate layers on top. */}
+      <GraphPaperDesk />
       {ep.beats.map((b, i) => {
         const from = starts[i];
         const to = i + 1 < starts.length ? starts[i + 1] : end;
@@ -100,7 +102,7 @@ export const DocEpisode: React.FC<{ ep: Ep }> = ({ ep }) => {
         );
       })}
       <DocFacts facts={ep.facts} edl={edl} offset={0} hidden={hidden} />
-      <DocFaceCam src={ep.rawVideo} edl={edl} offset={0} source={ep.source} hidden={hidden} />
+      <DocFaceCam src={ep.rawVideo} edl={edl} offset={0} source={ep.source} hidden={[...hidden, { from: end - 2, to: end + 100000 }]} />
       <DocCaptions captions={ep.captions} edl={edl} offset={0} />
       {colourAt.map((f) => (
         <Sequence key={f} from={f} durationInFrames={60} name="COLOUR GRADING title">

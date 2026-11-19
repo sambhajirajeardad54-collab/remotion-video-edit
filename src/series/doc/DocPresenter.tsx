@@ -124,7 +124,7 @@ const CaptionLine: React.FC<{ text: string; dur: number }> = ({ text, dur }) => 
         maxWidth: 960,
         padding: "10px 26px 14px",
         borderRadius: 16,
-        backgroundColor: `rgba(5,11,28,${0.62 * box})`,
+        backgroundColor: `rgba(5,11,28,${0.82 * box})`,
         boxShadow: `0 10px 30px rgba(0,0,0,${0.35 * box})`,
         opacity: out,
         fontFamily: DOC.sans,
@@ -185,11 +185,11 @@ const FactCard: React.FC<{ fact: Fact; dur: number }> = ({ fact, dur }) => {
   return (
     <div style={{ position: "absolute", left: FACT.x, top: FACT.y, width: FACT.w, height: FACT.h, display: "flex", flexDirection: "column", justifyContent: "center", gap: 14, opacity: Math.min(s * 1.4, out), translate: `${(1 - s) * -80}px 0px` }}>
       <div style={{ height: 5, width: 160 * bar, borderRadius: 3, background: `linear-gradient(90deg, ${DOC.saffron}, #fff, ${DOC.green})` }} />
-      <div style={{ position: "relative", overflow: "hidden", padding: "14px 4px 10px", fontFamily: DOC.serif, fontWeight: 800, fontSize: [...fact.big].length > 14 ? 52 : 74, lineHeight: 1.5, color: DOC.goldBright, textShadow: "0 0 24px rgba(255,200,100,0.35)" }}>
+      <div style={{ position: "relative", overflow: "hidden", padding: "14px 4px 10px", fontFamily: DOC.serif, fontWeight: 800, fontSize: [...fact.big].length > 14 ? 52 : 74, lineHeight: 1.5, color: DOC.goldDeep }}>
         {fact.big}
         <LightSweep at={10} dur={20} />
       </div>
-      <div style={{ fontFamily: DOC.sans, fontWeight: 700, fontSize: 34, color: DOC.textSoft, lineHeight: 1.25 }}>{fact.small}</div>
+      <div style={{ fontFamily: DOC.sans, fontWeight: 700, fontSize: 34, color: DOC.inkSoft, lineHeight: 1.25 }}>{fact.small}</div>
     </div>
   );
 };

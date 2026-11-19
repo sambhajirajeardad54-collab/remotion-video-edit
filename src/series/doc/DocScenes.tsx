@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { pad2, SERIES } from "../config";
 import type { Beat2 } from "../episodes/ep02";
 import { EP02 } from "../episodes/ep02";
-import { clamp, Counter, DocImage, DocTitle, Dust, EASE, GlassCard, LightSweep, useSpring } from "./DocKit";
+import { clamp, Counter, DocImage, DocTitle, EASE, GlassCard, LightSweep, useSpring } from "./DocKit";
 import { DOC, STAGE } from "./theme";
 
 type Rel = (sec: number) => number;
@@ -44,7 +44,7 @@ const Stats: React.FC<{ rel: Rel }> = ({ rel }) => {
       <StatCard label="Part · भाग" icon="📚" x={S.x + 340} at={rel(9.1)} value={22} to={25} toAt={rel(18.5)} />
       <StatCard label="Schedule · अनुसूची" icon="🗂" x={S.x + 680} at={rel(11.4)} value={8} to={12} toAt={rel(20.92)} />
       <div style={{ position: "absolute", left: S.x, top: S.y + 840, width: S.w, textAlign: "center", opacity: amend }}>
-        <span style={{ fontFamily: DOC.serif, fontWeight: 800, fontSize: 44, color: DOC.goldBright }}>संविधानिक संशोधनांनंतर (सध्या)</span>
+        <span style={{ fontFamily: DOC.serif, fontWeight: 800, fontSize: 44, color: DOC.goldDeep }}>संविधानिक संशोधनांनंतर (सध्या)</span>
       </div>
     </>
   );
@@ -58,18 +58,18 @@ const Ident: React.FC<{ rel: Rel }> = ({ rel }) => {
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: S.x, top: S.y + 120, width: S.w }}>
-        <DocTitle kicker="SAM XPLAINS · CONSTITUTION SERIES" text="नमस्कार *मित्रांनो*" size={78} delay={0} />
+        <DocTitle kicker="SAM XPLAINS · CONSTITUTION SERIES" text="नमस्कार *मित्रांनो*" onLight size={78} delay={0} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: S.y + 420, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, scale: `${0.6 + 0.4 * s}`, opacity: Math.min(1, s * 1.4) }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 18, fontFamily: DOC.ui, color: DOC.text }}>
-          <span style={{ fontSize: 70, fontWeight: 700, color: DOC.gold }}>EP</span>
-          <span style={{ fontSize: 230, fontWeight: 900, lineHeight: 0.9, color: DOC.goldBright, textShadow: "0 0 50px rgba(255,200,100,0.4)" }}>{pad2(EP02.number)}</span>
+          <span style={{ fontSize: 70, fontWeight: 700, color: DOC.ink }}>EP</span>
+          <span style={{ fontSize: 230, fontWeight: 900, lineHeight: 0.9, color: DOC.goldDeep }}>{pad2(EP02.number)}</span>
         </div>
-        <div style={{ width: 520, height: 5, borderRadius: 3, backgroundColor: "rgba(255,255,255,0.15)", overflow: "hidden" }}>
-          <div style={{ width: `${line * (EP02.number / SERIES.totalEpisodes) * 100}%`, minWidth: line * 24, height: "100%", backgroundColor: DOC.goldBright }} />
+        <div style={{ width: 520, height: 5, borderRadius: 3, backgroundColor: "rgba(0,0,0,0.12)", overflow: "hidden" }}>
+          <div style={{ width: `${line * (EP02.number / SERIES.totalEpisodes) * 100}%`, minWidth: line * 24, height: "100%", backgroundColor: DOC.goldDeep }} />
         </div>
-        <div style={{ fontFamily: DOC.ui, fontWeight: 700, fontSize: 38, letterSpacing: 6, color: DOC.textSoft }}>
-          {pad2(EP02.number)} / {SERIES.totalEpisodes} · <span style={{ fontFamily: DOC.serif, letterSpacing: 0, color: DOC.text }}>{EP02.title}</span>
+        <div style={{ fontFamily: DOC.ui, fontWeight: 700, fontSize: 38, letterSpacing: 6, color: DOC.inkSoft }}>
+          {pad2(EP02.number)} / {SERIES.totalEpisodes} · <span style={{ fontFamily: DOC.serif, letterSpacing: 0, color: DOC.ink }}>{EP02.title}</span>
         </div>
       </div>
     </AbsoluteFill>
@@ -97,7 +97,7 @@ const Origins: React.FC<{ rel: Rel }> = ({ rel }) => {
   return (
     <>
       <div style={{ position: "absolute", left: S.x, top: S.y, width: S.w }}>
-        <DocTitle kicker="Constituent Assembly" text="*संविधान सभेची* मूळ संकल्पना" size={64} delay={rel(25.5)} />
+        <DocTitle kicker="Constituent Assembly" text="*संविधान सभेची* मूळ संकल्पना" onLight size={64} delay={rel(25.5)} />
       </div>
       <DocImage src={IMG.mnRoy} x={S.x} y={S.y + 250} w={460} h={340} focus={[45, 40]} zoom={[1.05, 1.18]} tilt={[0, 8]} label="चित्र: Sam यांनी पुरवलेले" delay={rel(26.83)} grade="sepia(0.3)" />
       <div style={{ position: "absolute", left: S.x + 20, top: S.y + 610, opacity: interpolate(frame, [rel(27.37), rel(27.8)], [0, 1], clamp) }}>
@@ -110,9 +110,9 @@ const Origins: React.FC<{ rel: Rel }> = ({ rel }) => {
         const on = interpolate(frame, [ticks[i], ticks[i] + 8], [0, 1], clamp);
         return (
           <div key={n.label} style={{ position: "absolute", left: 610, top: top + i * gap - 30, width: 420, display: "flex", alignItems: "baseline", gap: 14, flexWrap: "wrap", opacity: 0.25 + 0.75 * on, translate: `${(1 - on) * 30}px 0px` }}>
-            <span style={{ fontFamily: DOC.ui, fontWeight: 900, fontSize: 38, color: DOC.goldBright }}>{n.year || "•"}</span>
-            <span style={{ fontFamily: DOC.serif, fontWeight: 800, fontSize: 40, color: DOC.text, lineHeight: 1.4 }}>{n.label}</span>
-            {n.sub ? <div style={{ width: "100%", fontFamily: DOC.sans, fontWeight: 600, fontSize: 26, color: DOC.textSoft, marginTop: -6 }}>{n.sub}</div> : null}
+            <span style={{ fontFamily: DOC.ui, fontWeight: 900, fontSize: 38, color: DOC.goldDeep }}>{n.year || "•"}</span>
+            <span style={{ fontFamily: DOC.serif, fontWeight: 800, fontSize: 40, color: DOC.ink, lineHeight: 1.4 }}>{n.label}</span>
+            {n.sub ? <div style={{ width: "100%", fontFamily: DOC.sans, fontWeight: 600, fontSize: 26, color: DOC.inkSoft, marginTop: -6 }}>{n.sub}</div> : null}
           </div>
         );
       })}
@@ -132,7 +132,7 @@ const Cabinet: React.FC<{ rel: Rel }> = () => {
   return (
     <>
       <div style={{ position: "absolute", left: S.x, top: S.y + 40, width: S.w }}>
-        <DocTitle kicker="1946" text="*कॅबिनेट मिशन*" size={84} delay={2} />
+        <DocTitle kicker="1946" text="*कॅबिनेट मिशन*" onLight size={84} delay={2} />
       </div>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         {MEMBERS.map((_, i) => {
@@ -194,7 +194,7 @@ const Drafting: React.FC<{ rel: Rel }> = ({ rel }) => {
   return (
     <>
       <div style={{ position: "absolute", left: S.x, top: S.y, width: S.w }}>
-        <DocTitle text="*सगळ्यात महत्त्वाची* समिती" size={64} delay={rel(45.6)} />
+        <DocTitle text="*सगळ्यात महत्त्वाची* समिती" onLight size={64} delay={rel(45.6)} />
       </div>
       <GlassCard x={340} y={root.y - 60} w={400} h={110} delay={rel(44.8)} style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ fontFamily: DOC.serif, fontWeight: 800, fontSize: 40, color: DOC.text }}>संविधान सभा</div>
@@ -399,11 +399,11 @@ const Lahore: React.FC<{ rel: Rel }> = ({ rel }) => {
   return (
     <>
       <div style={{ position: "absolute", left: S.x, top: S.y + 20, width: S.w }}>
-        <DocTitle kicker="Indian National Congress · 1929" text="*लाहोर* अधिवेशन" size={86} delay={rel(93.1)} />
+        <DocTitle kicker="Indian National Congress · 1929" text="*लाहोर* अधिवेशन" onLight size={86} delay={rel(93.1)} />
       </div>
       <DocImage src={IMG.assemblySession} x={S.x + 140} y={S.y + 300} w={S.w - 280} h={320} focus={[50, 50]} zoom={[1.1, 1.25]} tilt={[0, 10]} label={PHOTO} grade="sepia(0.6) brightness(0.8)" delay={rel(94.0)} />
       <div style={{ position: "absolute", left: 0, right: 0, top: S.y + 660, textAlign: "center", scale: `${0.5 + 0.5 * swaraj}`, opacity: Math.min(1, swaraj * 1.5) }}>
-        <div style={{ position: "relative", display: "inline-block", overflow: "hidden", fontFamily: DOC.serif, fontWeight: 800, fontSize: 112, color: DOC.goldBright, textShadow: "0 0 40px rgba(255,200,100,0.45)", padding: "0 10px" }}>
+        <div style={{ position: "relative", display: "inline-block", overflow: "hidden", fontFamily: DOC.serif, fontWeight: 800, fontSize: 112, color: DOC.goldDeep, padding: "0.15em 10px 0.1em" }}>
           पूर्ण स्वराज्य
           <LightSweep at={rel(98.4)} />
         </div>
@@ -440,7 +440,7 @@ const Closing: React.FC<{ rel: Rel }> = ({ rel }) => {
 const Share: React.FC<{ rel: Rel }> = ({ rel }) => (
   <>
     <div style={{ position: "absolute", left: S.x, top: S.y + 120, width: S.w }}>
-      <DocTitle text="आवडलं असेल तर *शेअर करा*" size={74} delay={rel(110.17)} />
+      <DocTitle text="आवडलं असेल तर *शेअर करा*" onLight size={74} delay={rel(110.17)} />
     </div>
     <GlassCard x={190} y={S.y + 420} w={700} h={300} delay={rel(111.71)} style={{ display: "flex", alignItems: "center", justifyContent: "space-around" }}>
       {["मित्र 1", "मित्र 2"].map((m, i) => (
@@ -466,9 +466,8 @@ const Follow: React.FC<{ rel: Rel }> = ({ rel }) => {
   const done = frame >= press + 4;
   return (
     <>
-      <Dust count={30} seed="follow" speed={0.15} opacity={0.6} />
       <div style={{ position: "absolute", left: S.x, top: S.y + 60, width: S.w }}>
-        <DocTitle kicker="MPSC गट-क · Polity" text="*संविधान सिरीज* फॉलो करा" size={70} delay={rel(114.03)} />
+        <DocTitle kicker="MPSC गट-क · Polity" text="*संविधान सिरीज* फॉलो करा" onLight size={70} delay={rel(114.03)} />
       </div>
       <GlassCard x={170} y={S.y + 420} w={740} h={360} delay={rel(120.58)} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 26 }}>
         <div style={{ fontFamily: DOC.ui, fontWeight: 900, fontSize: 66, letterSpacing: 4, color: DOC.text }}>

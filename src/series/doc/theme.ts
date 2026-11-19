@@ -17,6 +17,10 @@ export const DOC = {
   serif: '"Noto Serif Devanagari", Mukta, serif',
   sans: "Mukta, Montserrat, sans-serif",
   ui: "Montserrat, Mukta, sans-serif",
+  // On the light-grey grid desk (locked background layer):
+  ink: "#111111",
+  inkSoft: "#3a3a3a",
+  goldDeep: "#a8700f",
   shadow: "0 30px 70px rgba(0,0,0,0.55), 0 8px 20px rgba(0,0,0,0.35)",
 } as const;
 

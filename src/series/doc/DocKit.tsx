@@ -275,7 +275,8 @@ export const DocTitle: React.FC<{
   size?: number;
   align?: "center" | "left";
   width?: number;
-}> = ({ text, kicker, delay = 0, size = 84, align = "center", width = 980 }) => {
+  onLight?: boolean; // placed directly on the light grid desk
+}> = ({ text, kicker, delay = 0, size = 84, align = "center", width = 980, onLight = false }) => {
   const frame = useCurrentFrame();
   const t = frame - delay;
   const p = interpolate(t, [0, 18], [0, 1], { ...clamp, easing: EASE });
@@ -285,7 +286,7 @@ export const DocTitle: React.FC<{
   return (
     <div style={{ width, textAlign: align, position: "relative" }}>
       {kicker ? (
-        <div style={{ fontFamily: DOC.ui, fontWeight: 700, fontSize: size * 0.3, letterSpacing: 6, color: DOC.gold, opacity: p, textTransform: "uppercase", marginBottom: 10 }}>{kicker}</div>
+        <div style={{ fontFamily: DOC.ui, fontWeight: 700, fontSize: size * 0.3, letterSpacing: 6, color: onLight ? DOC.goldDeep : DOC.gold, opacity: p, textTransform: "uppercase", marginBottom: 10 }}>{kicker}</div>
       ) : null}
       <div
         style={{
@@ -295,19 +296,19 @@ export const DocTitle: React.FC<{
           fontWeight: 800,
           fontSize: size,
           lineHeight: 1.25,
-          color: DOC.text,
+          color: onLight ? DOC.ink : DOC.text,
           letterSpacing: track,
           opacity: p,
           translate: `0px ${(1 - p) * 30}px`,
           filter: p < 1 ? `blur(${(1 - p) * 8}px)` : undefined,
-          textShadow: "0 6px 26px rgba(0,0,0,0.6)",
+          textShadow: onLight ? "none" : "0 6px 26px rgba(0,0,0,0.6)",
           overflow: "hidden",
           padding: "0.18em 6px 0.12em",
         }}
       >
         {parts.map((s, i) =>
           s.startsWith("*") ? (
-            <span key={i} style={{ color: DOC.goldBright }}>
+            <span key={i} style={{ color: onLight ? DOC.goldDeep : DOC.goldBright }}>
               {s.replace(/\*/g, "")}
             </span>
           ) : (
