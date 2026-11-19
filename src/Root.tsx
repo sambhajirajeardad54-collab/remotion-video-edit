@@ -40,6 +40,8 @@ import {
 import { MpscHistoryThumbnail } from "./scenes/mpsc-history/MpscHistoryThumbnail";
 import { Episode01, episodeDuration } from "./series/Episode";
 import { EP01 } from "./series/episodes/ep01";
+import { docEpisodeDuration, Episode02 } from "./series/doc/DocEpisode";
+import { EP02 } from "./series/episodes/ep02";
 import {
   IndianPolityReel,
   POLITY_DURATION,
@@ -188,6 +190,14 @@ export const RemotionRoot: React.FC = () => {
           id="Episode01"
           component={Episode01}
           durationInFrames={episodeDuration(EP01)}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        <Composition
+          id="Episode02"
+          component={Episode02}
+          durationInFrames={docEpisodeDuration(EP02)}
           fps={VIDEO_FPS}
           width={VIDEO_WIDTH}
           height={VIDEO_HEIGHT}
