@@ -62,7 +62,7 @@ contrast 1.07 · saturation 1.05 · brightness 1.02 · red −1.5 % / blue +2.5 
 ## 6. Structure (edited timeline)
 
 Intro 2.5 s (SAM XPLAINS · Presents · EP 01 · 01/100) → 12 narration beats →
-outro 3.5 s (EPISODE 01 COMPLETE · Follow for Episode 02). Total 76.07 s.
+outro 3.5 s (EPISODE 01 COMPLETE · Follow for Episode 02). Total 73.07 s.
 
 | Beat (source s) | Graphic |
 |---|---|
