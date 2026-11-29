@@ -125,6 +125,9 @@ const Brand: React.FC<{ rel: Rel }> = ({ rel }) => {
   const shrink = interpolate(frame, [rel(10.9), rel(11.3)], [0, 1], { ...clamp, easing: EASE });
   return (
     <>
+      <Box y={G.y - 10}>
+        <Lead t="अशा विद्यार्थ्यांसाठी" at={rel(6.4)} />
+      </Box>
       <div style={{ position: "absolute", inset: 0, translate: `${-shrink * 250}px ${-shrink * 40}px`, scale: `${1 - 0.45 * shrink}`, transformOrigin: "540px 470px" }}>
         <LogoCoin x={540} y={470} d={500} at={rel(8.09)} />
       </div>
@@ -352,6 +355,9 @@ const Offer: React.FC<{ rel: Rel }> = ({ rel }) => {
           <div style={{ fontFamily: C.wide, fontWeight: 900, fontSize: 52, color: "#fff" }}>OFF</div>
         </div>
       </div>
+      <div style={{ position: "absolute", left: 90, top: G.y + 160, width: 400, opacity: interpolate(frame, [rel(59.0), rel(59.3)], [1, 0], clamp) }}>
+        <Kinetic words={[{ t: "प्री-रजिस्ट्रेशन", at: rel(57.26), style: { fontFamily: C.mr, fontWeight: 800, fontSize: 52, color: C.ink } }, { t: "केलं तर…", at: rel(58.06), style: { fontFamily: C.sans, fontStyle: "italic", fontWeight: 700, fontSize: 40, color: C.inkSoft } }]} />
+      </div>
       <Box x={520} y={G.y + 30} w={480}>
         <Lead t="फक्त पहिल्या" at={rel(61.99)} />
         <Big t="100" at={rel(62.73)} size={200} color={C.navy} />
@@ -508,7 +514,7 @@ const PromoAudio: React.FC = () => {
       </Track>
       <Track name="SFX">
         {sfx.map(([n, f, v, d], i) => (
-          <Audio key={`${n}${f}${i}`} name={`${n} @${f}`} src={staticFile(`audio/sfx/${n}.mp3`)} from={Math.max(0, f)} durationInFrames={d ?? 30} volume={v} />
+          <Audio key={`${n}${f}${i}`} name={`${n} @${f}`} src={staticFile(`audio/sfx/${n}.mp3`)} from={Math.max(0, f)} durationInFrames={d ?? 30} volume={v * 0.7} />
         ))}
       </Track>
     </>
