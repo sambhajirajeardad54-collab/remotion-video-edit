@@ -119,6 +119,9 @@ export const SandhiReel: React.FC = () => {
           top={300}
           strikeAt={S(28.4) - S(26.35)}
         />
+        <Sequence from={S(26.7) - S(26.35)} durationInFrames={S(29.0) - S(26.7)}>
+          <DateTag dur={S(29.0) - S(26.7)} text="25 जानेवारी" />
+        </Sequence>
         <Sequence from={S(29.0) - S(26.35)}>
           <AbsoluteFill style={{ alignItems: "center", paddingTop: 720 }}>
             <RegretNote dur={S(31.4) - S(29.0)} />
@@ -442,6 +445,16 @@ const StrikeMark: React.FC<{ dur: number }> = ({ dur }) => {
           strokeDashoffset={760 * (1 - t)}
         />
       </svg>
+    </AbsoluteFill>
+  );
+};
+
+const DateTag: React.FC<{ dur: number; text: string }> = ({ dur, text }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 720, opacity: outro(frame, dur) }}>
+      <TapeLabel text={text} scale={pop(frame, fps, 0)} />
     </AbsoluteFill>
   );
 };

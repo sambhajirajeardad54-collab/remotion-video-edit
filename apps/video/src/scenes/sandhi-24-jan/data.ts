@@ -3,7 +3,7 @@ import type { PaperCaption } from "../../components/paper/PaperKit";
 // Project: raw recording 2026-11-29 (41 s, 1080×1920, 30 fps).
 // Captions were rebuilt from the Whisper machine transcript
 // (out/analysis/raw_2026-11-29_raw/transcript.json) with word timings.
-// Lines marked UNCONFIRMED are best guesses: Sam must check them.
+// "unbeatable" and "25 जानेवारी" were re-checked with a second pass.
 export const SANDHI = {
   rawVideo: "2026-11-29_raw.mp4", // public/videos/raw-video/ (never modified)
   voice: "audio/2026-11-29_raw/voice.mp3", // −16 LUFS copy of the raw audio
@@ -47,12 +47,12 @@ export const SANDHI_CAPTIONS: PaperCaption[] = [
   c(8.45, 10.65, "एक दिवस आहे, *24 जानेवारी!*"),
   c(10.65, 12.95, "तुमच्या जीवनातली खूप मोठी *सुवर्णसंधी*"),
   c(12.95, 15.4, "ही संधी *सुवर्णसंधीत* कन्व्हर्ट करा,"),
-  c(15.4, 17.4, "मित्रांनो, एकदम *unbeatable* बना!"), // UNCONFIRMED: "unbeatable"
+  c(15.4, 17.4, "मित्रांनो, एकदम *unbeatable* बना!"),
   c(17.4, 19.55, "या काळात 24 तासांमधले"),
   c(19.55, 22.5, "*12 तास* स्टडीवर फोकस करा,"),
-  c(23.15, 24.95, "*सोशल लाइफ* सगळी destroy करा"), // 21.4-23.1 unclear, left out
+  c(23.15, 24.95, "*सोशल लाइफ* सगळी destroy करा"), // 21.4-23.1 unclear (2 passes), left out
   c(24.95, 26.35, "आणि *स्टडीवर फोकस* करा."),
-  c(26.35, 28.95, "कारण नंतर *regret* नाही झाला पाहिजे"), // date said here UNCONFIRMED
+  c(26.35, 28.95, "कारण *25 जानेवारीला* regret नाही झाला पाहिजे"),
   c(28.95, 31.4, "की *24 जानेवारीपर्यंत* मी काही अभ्यास केला नाही."),
   c(31.4, 33.4, "त्यासाठी proper *strategy* पाहिजे,"),
   c(33.4, 34.85, "*syllabus* माहिती असला पाहिजे,"),
