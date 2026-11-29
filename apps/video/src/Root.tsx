@@ -38,6 +38,10 @@ import {
   mpscHistorySchema,
 } from "./scenes/mpsc-history/MpscHistoryVideo";
 import { MpscHistoryThumbnail } from "./scenes/mpsc-history/MpscHistoryThumbnail";
+import {
+  SANDHI_DURATION,
+  SandhiReel,
+} from "./scenes/sandhi-24-jan/SandhiReel";
 
 // Before the video plays or renders, check which audio files exist in
 // public/audio/. Missing files are skipped, so the video never breaks.
@@ -117,6 +121,18 @@ export const RemotionRoot: React.FC = () => {
       />
 
       {/* MPSC गट-क · इतिहास: documentary edit of Sam's video (43 s). */}
+      {/* Reel from the 2026-11-29 recording, in the Indian Polity reference style. */}
+      <Folder name="Sandhi-24-Jan">
+        <Composition
+          id="Sandhi24Jan"
+          component={SandhiReel}
+          durationInFrames={SANDHI_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+      </Folder>
+
       <Folder name="MPSC-History">
         <Composition
           id="MpscHistory"
