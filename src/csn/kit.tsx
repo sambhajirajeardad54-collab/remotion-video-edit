@@ -85,17 +85,22 @@ export const PaperCanvas: React.FC = () => {
   );
 };
 
-// Film grain (whole frame), flickers every 2 frames.
-export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.07 }) => {
+// Film grain (whole frame): a pre-made noise tile, re-positioned every 2
+// frames (same look as live SVG noise at a fraction of the render cost).
+export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.09 }) => {
   const frame = useCurrentFrame();
+  const k = Math.floor(frame / 2);
   return (
-    <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, opacity, pointerEvents: "none", mixBlendMode: "overlay" }}>
-      <filter id="csn-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={Math.floor(frame / 2) % 10} />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#csn-grain)" />
-    </svg>
+    <AbsoluteFill
+      style={{
+        pointerEvents: "none",
+        opacity,
+        mixBlendMode: "overlay",
+        backgroundImage: `url(${staticFile("images/csn/grain.png")})`,
+        backgroundSize: "256px 256px",
+        backgroundPosition: `${Math.floor(random(`gx${k}`) * 256)}px ${Math.floor(random(`gy${k}`) * 256)}px`,
+      }}
+    />
   );
 };
 
