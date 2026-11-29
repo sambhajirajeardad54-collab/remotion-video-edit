@@ -42,6 +42,7 @@ import { Episode01, episodeDuration } from "./series/Episode";
 import { EP01 } from "./series/episodes/ep01";
 import { docEpisodeDuration, Episode02 } from "./series/doc/DocEpisode";
 import { EP02 } from "./series/episodes/ep02";
+import { CSN_DURATION, CsnPromo } from "./csn/CsnPromo";
 import {
   IndianPolityReel,
   POLITY_DURATION,
@@ -198,6 +199,18 @@ export const RemotionRoot: React.FC = () => {
           id="Episode02"
           component={Episode02}
           durationInFrames={docEpisodeDuration(EP02)}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+      </Folder>
+
+      {/* CSN Career Academy — app pre-registration promo (src/csn/). */}
+      <Folder name="CSN">
+        <Composition
+          id="CsnPromo"
+          component={CsnPromo}
+          durationInFrames={CSN_DURATION}
           fps={VIDEO_FPS}
           width={VIDEO_WIDTH}
           height={VIDEO_HEIGHT}
