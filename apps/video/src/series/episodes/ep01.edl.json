@@ -1,0 +1,55 @@
+{
+ "_note": "Episode 01 edit decision list. Source frames (30 fps) of public/videos/raw-video/2026-11-19_episode-01-constitution.mp4 to KEEP, in order. Removed: 1.12 s of dead air at the start, the silence after the last word, and the middle of 11 breath pauses longer than 0.43 s (each shortened to 0.28 s). No words removed: no stumbles or retakes were found (see src/projects/episode-01/EDIT-PLAN.md).",
+ "fps": 30,
+ "keep": [
+  [
+   34,
+   262
+  ],
+  [
+   268,
+   485
+  ],
+  [
+   492,
+   756
+  ],
+  [
+   761,
+   827
+  ],
+  [
+   832,
+   1027
+  ],
+  [
+   1034,
+   1264
+  ],
+  [
+   1271,
+   1388
+  ],
+  [
+   1392,
+   1604
+  ],
+  [
+   1613,
+   1786
+  ],
+  [
+   1791,
+   1962
+  ],
+  [
+   1967,
+   1987
+  ],
+  [
+   1991,
+   2110
+  ]
+ ],
+ "keptFrames": 2012
+}

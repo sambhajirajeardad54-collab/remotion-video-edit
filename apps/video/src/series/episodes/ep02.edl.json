@@ -1,0 +1,51 @@
+{
+ "_note": "Episode 02 EDL (source frames kept, 30 fps) of public/videos/raw-video/2026-11-19_episode-02-constituent-assembly.mp4. Removed: 0.8 s lead-in, 2.1 s tail silence, and the middle of 10 pauses >= 0.5 s (each shortened to 0.34 s). No stumbles or retakes found; no words cut. Shorter pauses kept for natural emphasis.",
+ "fps": 30,
+ "keep": [
+  [
+   24,
+   1336
+  ],
+  [
+   1341,
+   1471
+  ],
+  [
+   1478,
+   1636
+  ],
+  [
+   1641,
+   1809
+  ],
+  [
+   1814,
+   2118
+  ],
+  [
+   2125,
+   2816
+  ],
+  [
+   2823,
+   3056
+  ],
+  [
+   3062,
+   3227
+  ],
+  [
+   3233,
+   3447
+  ],
+  [
+   3463,
+   3614
+  ],
+  [
+   3622,
+   3704
+  ]
+ ],
+ "keptFrames": 3608
+}

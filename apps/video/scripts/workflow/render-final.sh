@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Render a composition as the final MP4 into out/final-video/ and verify it.
-# Usage: scripts/workflow/render-final.sh <CompositionId> <project-name>
-# Output: out/final-video/YYYY-MM-DD_<project-name>_1080x1920.mp4 (never overwrites)
+# Usage: scripts/workflow/render-final.sh <CompositionId> <project-name> [size]
+#   size is only the label in the file name: 1080x1920 (default, Reels/Shorts)
+#   or 1920x1080 for 16:9 compositions.
+# Output: out/final-video/YYYY-MM-DD_<project-name>_<size>.mp4 (never overwrites)
 set -euo pipefail
-ID="$1"; NAME="$2"; OUTF="out/final-video/$(date +%F)_${NAME}_1080x1920.mp4"
+ID="$1"; NAME="$2"; SIZE="${3:-1080x1920}"
+OUTF="out/final-video/$(date +%F)_${NAME}_${SIZE}.mp4"
 [ -e "$OUTF" ] && { echo "Refusing to overwrite $OUTF (rename or delete it first)" >&2; exit 1; }
 mkdir -p out/final-video
 BROWSER=""; [ -x /opt/pw-browsers/chromium ] && BROWSER="--browser-executable=/opt/pw-browsers/chromium"

@@ -38,6 +38,24 @@ import {
   mpscHistorySchema,
 } from "./scenes/mpsc-history/MpscHistoryVideo";
 import { MpscHistoryThumbnail } from "./scenes/mpsc-history/MpscHistoryThumbnail";
+import { Episode01, episodeDuration } from "./series/Episode";
+import { EP01 } from "./series/episodes/ep01";
+import { docEpisodeDuration, Episode02 } from "./series/doc/DocEpisode";
+import { EP02 } from "./series/episodes/ep02";
+import { CSN_DURATION, CsnPromo } from "./csn/CsnPromo";
+import { CSN04_DURATION, CsnExplainer04 } from "./csn/CsnExplainer04";
+import { CSN05_DURATION, CsnExplainer05 } from "./csn/CsnExplainer05";
+import {
+  IndianPolityReel,
+  POLITY_DURATION,
+} from "./scenes/indian-polity/IndianPolityReel";
+import {
+  DOC_DURATION,
+  DOC_HEIGHT,
+  DOC_WIDTH,
+  MpscDocumentaryVideo,
+  mpscDocumentarySchema,
+} from "./scenes/mpsc-documentary/MpscDocumentaryVideo";
 
 // Before the video plays or renders, check which audio files exist in
 // public/audio/. Missing files are skipped, so the video never breaks.
@@ -144,6 +162,85 @@ export const RemotionRoot: React.FC = () => {
           id="MpscHistoryThumbnail"
           component={MpscHistoryThumbnail}
           durationInFrames={60}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        {/* 16:9 documentary edit (preview; placeholders for history visuals). */}
+        <Composition
+          id="MpscHistoryDocumentary"
+          component={MpscDocumentaryVideo}
+          schema={mpscDocumentarySchema}
+          defaultProps={{ cutoutFound: false }}
+          calculateMetadata={async ({ props }) => ({
+            props: {
+              ...props,
+              cutoutFound: await fileExists(
+                "videos/mpsc-history/presenter-cutout.webm",
+              ),
+            },
+          })}
+          durationInFrames={DOC_DURATION}
+          fps={VIDEO_FPS}
+          width={DOC_WIDTH}
+          height={DOC_HEIGHT}
+        />
+      </Folder>
+
+      {/* SAM XPLAINS — 100-episode constitution series (src/series/). */}
+      <Folder name="Series">
+        <Composition
+          id="Episode01"
+          component={Episode01}
+          durationInFrames={episodeDuration(EP01)}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        <Composition
+          id="Episode02"
+          component={Episode02}
+          durationInFrames={docEpisodeDuration(EP02)}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+      </Folder>
+
+      {/* CSN Career Academy — app pre-registration promo (src/csn/). */}
+      <Folder name="CSN">
+        <Composition
+          id="CsnPromo"
+          component={CsnPromo}
+          durationInFrames={CSN_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        <Composition
+          id="CsnExplainer04"
+          component={CsnExplainer04}
+          durationInFrames={CSN04_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        <Composition
+          id="CsnExplainer05"
+          component={CsnExplainer05}
+          durationInFrames={CSN05_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+      </Folder>
+
+      {/* Sam Xplains · Indian Polity (M. Laxmikanth) Reel, paper-desk style. */}
+      <Folder name="Indian-Polity">
+        <Composition
+          id="IndianPolityReel"
+          component={IndianPolityReel}
+          durationInFrames={POLITY_DURATION}
           fps={VIDEO_FPS}
           width={VIDEO_WIDTH}
           height={VIDEO_HEIGHT}

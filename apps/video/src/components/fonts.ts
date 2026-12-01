@@ -29,3 +29,29 @@ export const fontsLoaded = Promise.all(
     }),
   ]),
 );
+
+// Noto Serif Devanagari (SIL Open Font License 1.1, see
+// public/fonts/noto-serif-devanagari/OFL-LICENSE.txt): documentary headlines
+// and historical dates. Body text and subtitles stay in Mukta.
+const SERIF_WEIGHTS = ["600", "700", "800"] as const;
+
+export const headlineFontsLoaded = Promise.all(
+  SERIF_WEIGHTS.flatMap((weight) => [
+    loadFont({
+      family: "Noto Serif Devanagari",
+      url: staticFile(
+        `fonts/noto-serif-devanagari/noto-serif-devanagari-devanagari-${weight}-normal.woff2`,
+      ),
+      weight,
+      unicodeRange: DEVANAGARI_RANGE,
+    }),
+    loadFont({
+      family: "Noto Serif Devanagari",
+      url: staticFile(
+        `fonts/noto-serif-devanagari/noto-serif-devanagari-latin-${weight}-normal.woff2`,
+      ),
+      weight,
+      unicodeRange: LATIN_RANGE,
+    }),
+  ]),
+);

@@ -1,0 +1,6 @@
+{
+ "_note": "CSN explainer 05 EDL (source frames kept, 30 fps) of public/videos/raw-video/2026-12-01_explainer-05.mp4. No stumble found: both transcripts agree the 27.5 s phrase is 'या संस्थेचे प्रमुख संस्थापक होते' (complete sentence, kept). Tightened the 2 pauses >=0.5 s (11.19-11.80, 79.39-79.93) to ~0.32 s. Tail silence after 95.8 s trimmed.",
+ "fps": 30,
+ "keep": [[0, 341], [349, 2387], [2393, 2874]],
+ "keptFrames": 2860
+}

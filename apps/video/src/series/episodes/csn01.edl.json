@@ -1,0 +1,43 @@
+{
+ "_note": "CSN promo EDL (source frames kept, 30 fps) of public/videos/raw-video/2026-11-29_explainer-03.mp4. Cut 1 stumble: 48.05-48.90 s (first '\u0905\u0938\u0947 \u091f\u0940\u091a\u0930', restarted immediately as '\u0905\u0938\u0947 \u091f\u0940\u091a\u0930 \u0924\u0941\u092e\u094d\u0939\u093e\u0932\u093e \u0936\u093f\u0915\u0935\u0923\u093e\u0930'). Tightened 7 pauses >=0.45 s to 0.32 s. Kept 4.3-5.8 s as recorded (unclear, not confidently a stumble).",
+ "fps": 30,
+ "keep": [
+  [
+   0,
+   377
+  ],
+  [
+   382,
+   677
+  ],
+  [
+   685,
+   855
+  ],
+  [
+   859,
+   1220
+  ],
+  [
+   1226,
+   1309
+  ],
+  [
+   1315,
+   1442
+  ],
+  [
+   1467,
+   1704
+  ],
+  [
+   1708,
+   1930
+  ],
+  [
+   1935,
+   2079
+  ]
+ ],
+ "keptFrames": 2016
+}
