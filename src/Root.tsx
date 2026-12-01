@@ -44,6 +44,7 @@ import { docEpisodeDuration, Episode02 } from "./series/doc/DocEpisode";
 import { EP02 } from "./series/episodes/ep02";
 import { CSN_DURATION, CsnPromo } from "./csn/CsnPromo";
 import { CSN04_DURATION, CsnExplainer04 } from "./csn/CsnExplainer04";
+import { CSN05_DURATION, CsnExplainer05 } from "./csn/CsnExplainer05";
 import {
   IndianPolityReel,
   POLITY_DURATION,
@@ -220,6 +221,14 @@ export const RemotionRoot: React.FC = () => {
           id="CsnExplainer04"
           component={CsnExplainer04}
           durationInFrames={CSN04_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        <Composition
+          id="CsnExplainer05"
+          component={CsnExplainer05}
+          durationInFrames={CSN05_DURATION}
           fps={VIDEO_FPS}
           width={VIDEO_WIDTH}
           height={VIDEO_HEIGHT}
