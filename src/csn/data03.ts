@@ -3,7 +3,7 @@ import edl from "../series/episodes/csn03.edl.json";
 import type { Beat, Cap } from "./data";
 
 // CSN Academy — "पुणे सार्वजनिक सभा" explainer (raw: 2026-12-01_explainer-05).
-// Transcript: Whisper large-v3, reconstructed by meaning; cross-check pending.
+// Transcript: Whisper large-v3 + Marathi fine-tune, reconstructed by meaning.
 // "…" = a word that could not be heard reliably (never guessed).
 // check: true = please confirm the wording. Times are SOURCE seconds.
 export const CSN03 = {
@@ -11,10 +11,9 @@ export const CSN03 = {
   voice: "audio/csn-03/voice-edited.mp3",
   edl: edl as Edl,
   source: { width: 576, height: 1024, faceX: 0.5, faceY: 0.3 },
-  // Beat start of the founder card (moves to 29.08 if the restart is cut).
   founderFrom: 27.46,
-  // Year Sam says for the Poona Association — shown only once confirmed.
-  precursorYear: "…",
+  // "अठराशे सदुसष्ट" (fine-tune) — also on Sam's infographic.
+  precursorYear: "1867",
   captions: [
     { text: "*MPSC* च्या परीक्षेमध्ये", from: 0.0, to: 1.26 },
     { text: "महाराष्ट्रातील *राजकीय संस्थांच्या इतिहासावर* प्रश्न विचारले जातात.", from: 1.26, to: 5.1 },
@@ -26,14 +25,14 @@ export const CSN03 = {
     { text: "विविध *राजकीय संस्था* कार्य करत होत्या.", from: 19.17, to: 21.25 },
     { text: "या पार्श्वभूमीवर *2 एप्रिल 1870* मध्ये", from: 21.39, to: 24.4 },
     { text: "*पुणे* येथे पुणे सार्वजनिक सभेची *स्थापना* करण्यात आली.", from: 24.47, to: 27.3 },
-    { text: "या संस्थेचे प्रमुख…", from: 27.46, to: 28.8, check: true },
-    { text: "संस्थापक *गणेश वासुदेव जोशी*,", from: 29.08, to: 31.2 },
+    { text: "या संस्थेचे *प्रमुख संस्थापक* होते", from: 27.46, to: 29.84 },
+    { text: "*गणेश वासुदेव जोशी*,", from: 29.84, to: 31.2 },
     { text: "ज्यांना आपण *सार्वजनिक काका* म्हणून ओळखतो.", from: 31.2, to: 33.0 },
     { text: "आणि या संस्थेचे *पहिले अध्यक्ष* होते", from: 33.28, to: 35.8 },
     { text: "*औंध संस्थानचे श्रीनिवासराव पंतप्रतिनिधी*.", from: 35.8, to: 39.0 },
     { text: "मित्रांनो, एक *महत्त्वाची गोष्ट* लक्षात घ्या,", from: 39.02, to: 41.0 },
-    { text: "पुणे सार्वजनिक सभेची *पूर्ववर्ती संस्था*", from: 41.02, to: 43.6, check: true },
-    { text: "*पूना असोसिएशन*, जिची स्थापना … मध्ये झाली होती.", from: 43.61, to: 47.17, check: true },
+    { text: "पुणे सार्वजनिक सभेची *पूर्ववर्ती संस्था* होती", from: 41.02, to: 43.6 },
+    { text: "*पूना असोसिएशन*, जिची स्थापना *1867* मध्ये झाली होती.", from: 43.61, to: 47.17 },
     { text: "या संस्थेचा *मुख्य उद्देश* होता", from: 47.17, to: 48.81 },
     { text: "*ब्रिटिश सरकार* आणि *भारतीय जनता* यांच्यात *दुवा* म्हणून काम करणे,", from: 48.81, to: 52.41 },
     { text: "आणि जनतेच्या समस्या *सरकारपर्यंत* पोहोचवणे.", from: 52.41, to: 55.2 },
@@ -44,14 +43,14 @@ export const CSN03 = {
     { text: "या संस्थेच्या कार्यात *महत्त्वपूर्ण योगदान* होते.", from: 65.2, to: 67.42 },
     { text: "आता परीक्षेच्या दृष्टीने *तीन गोष्टी* लक्षात ठेवा.", from: 67.42, to: 70.3 },
     { text: "पहिली — स्थापना *2 एप्रिल 1870* ला.", from: 70.42, to: 73.04 },
-    { text: "दुसरी — संस्थापक *गणेश वासुदेव जोशी*, अर्थात *सार्वजनिक काका*.", from: 73.04, to: 76.77 },
+    { text: "दुसरी — संस्थापक होते *गणेश वासुदेव जोशी*, अर्थात *सार्वजनिक काका*.", from: 73.04, to: 76.77 },
     { text: "तिसरी — पूर्वीची संस्था *पूना असोसिएशन*.", from: 76.77, to: 79.5 },
     { text: "चला, आता एक *प्रश्न* तुम्हाला —", from: 79.66, to: 81.3 },
     { text: "पुणे सार्वजनिक सभेचे *पहिले अध्यक्ष* कोण होते?", from: 81.47, to: 83.65 },
     { text: "तुमचे उत्तर *कमेंट बॉक्समध्ये* सांगा.", from: 83.71, to: 85.5 },
-    { text: "अशाच दर्जेदार, *परीक्षाभिमुख इतिहासाच्या* माहितीसाठी", from: 85.82, to: 89.1 },
+    { text: "अशाच दर्जेदार, *परीक्षाभिमुख इतिहासाच्या* माहितीसाठी", from: 85.82, to: 89.1, check: true },
     { text: "*CSN Career Academy* ला *फॉलो* आणि *सबस्क्राइब* करा.", from: 89.12, to: 91.95 },
-    { text: "हा व्हिडिओ तुमच्या … मित्रांना नक्की *शेअर* करा.", from: 92.0, to: 95.1, check: true },
+    { text: "हा व्हिडिओ तुमच्या दोन मित्रांना नक्की *शेअर* करा.", from: 92.0, to: 95.1 },
     { text: "*थँक यू!*", from: 95.3, to: 95.8 },
   ] as Cap[],
   beats: [

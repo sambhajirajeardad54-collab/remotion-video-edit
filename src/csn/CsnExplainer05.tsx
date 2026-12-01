@@ -193,7 +193,7 @@ const British: React.FC<{ rel: Rel }> = ({ rel }) => {
         <Wide t="BRITISH RAJ" at={rel(11.5)} size={64} color="#8b1a1a" />
         <Lead t="भारतीय जनतेला प्रशासनात" at={rel(12.66)} />
       </Box>
-      <div style={{ position: "absolute", left: 230, top: G.y + 150, width: 620, display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", left: 230, top: G.y + 175, width: 620, display: "flex", justifyContent: "center" }}>
         <div style={{ position: "relative" }}>
           <Chip t="पुरेसे प्रतिनिधित्व" at={rel(14.42)} color={C.navy} size={44} mr />
           <svg width={460} height={90} style={{ position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", overflow: "visible" }}>
@@ -201,7 +201,7 @@ const British: React.FC<{ rel: Rel }> = ({ rel }) => {
           </svg>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 60, top: G.y + 290, width: 960, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 30px", boxSizing: "border-box" }}>
+      <div style={{ position: "absolute", left: 60, top: G.y + 320, width: 960, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 30px", boxSizing: "border-box" }}>
         <Chip t="जनतेच्या समस्या" at={rel(16.85)} color={C.ink} size={34} mr />
         <svg width={200} height={60}>
           <path d="M6 30 L170 30" stroke={C.saffronDeep} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - arrow} fill="none" />
@@ -209,7 +209,7 @@ const British: React.FC<{ rel: Rel }> = ({ rel }) => {
         </svg>
         <Chip t="सरकार" at={rel(17.93)} color="#8b1a1a" size={34} mr />
       </div>
-      <Box y={G.y + 420}>
+      <Box y={G.y + 450}>
         <Mr t="विविध राजकीय संस्था कार्यरत" at={rel(19.17)} size={46} color={C.navy} />
       </Box>
     </>
@@ -219,7 +219,7 @@ const British: React.FC<{ rel: Rel }> = ({ rel }) => {
 const Founded: React.FC<{ rel: Rel }> = ({ rel }) => (
   <>
     <Calendar x={80} y={G.y + 40} at={rel(22.51)} day="2" month="APRIL" year="1870" />
-    <Pop src="building.jpg" x={540} y={G.y + 10} w={440} h={330} at={rel(24.47)} rot={5} tag="पुणे" />
+    <Pop src="building.jpg" x={540} y={G.y + 10} w={440} h={330} at={rel(24.47)} rot={5} />
     <Box x={500} y={G.y + 400} w={520}>
       <Lead t="पुणे येथे" at={rel(24.47)} />
       <Wide t="ESTABLISHED" at={rel(26.37)} size={44} color={C.saffronDeep} />
@@ -232,6 +232,7 @@ const Founder: React.FC<{ rel: Rel }> = ({ rel }) => (
     <Pop src="joshi.jpg" x={80} y={G.y + 10} w={360} h={390} at={rel(D.founderFrom)} rot={-5} />
     <Box x={470} y={G.y + 20} w={550}>
       <Wide t="FOUNDER" at={rel(D.founderFrom + 0.1)} size={48} color={C.saffronDeep} />
+      <Mr t="प्रमुख संस्थापक" at={rel(28.26)} size={40} color={C.navy} />
       <div style={{ marginTop: 10 }}><Mr t="गणेश वासुदेव जोशी" at={rel(29.84)} size={56} /></div>
       <Lead t="ज्यांना आपण ओळखतो" at={rel(31.2)} />
       <div style={{ marginTop: 14 }}><Chip t="“सार्वजनिक काका”" at={rel(31.54)} color="#8b1a1a" size={44} mr /></div>
@@ -277,7 +278,7 @@ const Precursor: React.FC<{ rel: Rel }> = ({ rel }) => {
       <Card3D x={70} y={G.y + 90} w={420} h={300} at={rel(43.83)} from="left" rot={-6}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: 8 }}>
           <div style={{ fontFamily: C.mr, fontWeight: 800, fontSize: 54, color: C.ink }}>पूना असोसिएशन</div>
-          <div style={{ fontFamily: C.wide, fontWeight: 900, fontSize: 26, letterSpacing: 4, color: C.inkSoft }}>POONA ASSOCIATION</div>
+          <div style={{ fontFamily: C.wide, fontWeight: 900, fontSize: 20, letterSpacing: 3, color: C.inkSoft, whiteSpace: "nowrap" }}>POONA ASSOCIATION</div>
           <div style={{ fontFamily: C.condensed, fontSize: 110, color: C.saffronDeep, lineHeight: 1 }}>{D.precursorYear}</div>
         </div>
       </Card3D>
@@ -402,7 +403,7 @@ const Btn: React.FC<{ t: string; done: string; a: number; color: string }> = ({ 
   const frame = useCurrentFrame();
   const s = useSpr(a - 6, 12);
   const on = frame >= a + 3;
-  return <div style={{ padding: "18px 36px", borderRadius: 16, backgroundColor: on ? "#1f9d55" : color, color: "#fff", fontFamily: C.wide, fontWeight: 900, fontSize: 34, boxShadow: C.shadow, scale: `${s * (frame >= a && frame < a + 4 ? 0.92 : 1)}`, whiteSpace: "nowrap" }}>{on ? done : t}</div>;
+  return <div style={{ padding: "16px 24px", borderRadius: 16, backgroundColor: on ? "#1f9d55" : color, color: "#fff", fontFamily: C.wide, fontWeight: 900, fontSize: 26, boxShadow: C.shadow, scale: `${s * (frame >= a && frame < a + 4 ? 0.92 : 1)}`, whiteSpace: "nowrap" }}>{on ? done : t}</div>;
 };
 
 const Follow: React.FC<{ rel: Rel }> = ({ rel }) => (
