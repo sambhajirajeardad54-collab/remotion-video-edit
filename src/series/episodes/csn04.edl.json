@@ -1,0 +1,6 @@
+{
+ "_note": "CSN explainer 06 EDL (source frames kept, 30 fps) of public/videos/raw-video/2026-12-04_explainer-06.mp4. PROVISIONAL until the fine-tune cross-check finishes: whole take kept (continuous speech, no pause >=0.5 s).",
+ "fps": 30,
+ "keep": [[3, 1241]],
+ "keptFrames": 1238
+}
