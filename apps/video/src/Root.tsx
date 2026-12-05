@@ -45,6 +45,9 @@ import { EP02 } from "./series/episodes/ep02";
 import { CSN_DURATION, CsnPromo } from "./csn/CsnPromo";
 import { CSN04_DURATION, CsnExplainer04 } from "./csn/CsnExplainer04";
 import { CSN05_DURATION, CsnExplainer05 } from "./csn/CsnExplainer05";
+import { CSN06_DURATION, CsnExplainer06 } from "./csn/CsnExplainer06";
+import { CSN07_DURATION, CsnExplainer07 } from "./csn/CsnExplainer07";
+import { CSN08_DURATION, CsnExplainer08 } from "./csn/CsnExplainer08";
 import {
   IndianPolityReel,
   POLITY_DURATION,
@@ -229,6 +232,30 @@ export const RemotionRoot: React.FC = () => {
           id="CsnExplainer05"
           component={CsnExplainer05}
           durationInFrames={CSN05_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        <Composition
+          id="CsnExplainer06"
+          component={CsnExplainer06}
+          durationInFrames={CSN06_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        <Composition
+          id="CsnExplainer07"
+          component={CsnExplainer07}
+          durationInFrames={CSN07_DURATION}
+          fps={VIDEO_FPS}
+          width={VIDEO_WIDTH}
+          height={VIDEO_HEIGHT}
+        />
+        <Composition
+          id="CsnExplainer08"
+          component={CsnExplainer08}
+          durationInFrames={CSN08_DURATION}
           fps={VIDEO_FPS}
           width={VIDEO_WIDTH}
           height={VIDEO_HEIGHT}

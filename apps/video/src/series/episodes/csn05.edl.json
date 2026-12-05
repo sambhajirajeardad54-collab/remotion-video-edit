@@ -1,0 +1,15 @@
+{
+ "_note": "CSN explainer 07 EDL (source frames kept, 30 fps) of public/videos/raw-video/2026-12-05_explainer-07.mp4. Cut 1 stumble: 14.33-14.97 self-correction 'आम्ही घेऊन येतोय' -> 'CSN करिअर अकॅडमी घेऊन येतेय'.",
+ "fps": 30,
+ "keep": [
+  [
+   0,
+   430
+  ],
+  [
+   449,
+   1072
+  ]
+ ],
+ "keptFrames": 1053
+}

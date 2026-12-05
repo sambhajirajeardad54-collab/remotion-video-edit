@@ -1,0 +1,23 @@
+{
+ "_note": "CSN explainer 06 EDL (source frames kept, 30 fps) of public/videos/raw-video/2026-12-05_explainer-06.mp4. Cut 3 stumbles: (1) 11.22-12.34 self-correction 'आम्ही घेऊन येतोय, म्हणजे' -> 'CSN करिअर अकॅडमी घेऊन येतेय'; (2) 18.30-19.46 restart 'हा सब्जेक्ट—' + pause before 'हे सब्जेक्ट कसे कव्हर करायचे'; (3) 22.60-24.36 hesitation 'आणि… ही…' with two pauses. CTA said twice (31 s and 38.4 s) kept: second is a recap.",
+ "fps": 30,
+ "keep": [
+  [
+   0,
+   337
+  ],
+  [
+   370,
+   549
+  ],
+  [
+   584,
+   678
+  ],
+  [
+   731,
+   1272
+  ]
+ ],
+ "keptFrames": 1151
+}
